@@ -831,3 +831,7 @@ html.is-locked{overflow:hidden}
   .stati-sec .post-grid>li:nth-child(3){display:flex}
   .post-card__body{padding:16px 10px 8px}
 }
+
+@media (max-width:300px){
+  .btn{padding:0 12px;gap:8px}
+}

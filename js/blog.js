@@ -1,6 +1,4 @@
 (function () {
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   /* Contents: highlight the section being read */
   var heads = Array.prototype.slice.call(document.querySelectorAll('.prose h2[id]'));
   var tocLinks = document.querySelectorAll('.toc a[href^="#"]');
@@ -44,36 +42,114 @@
     });
   }
 
-  /* Blog list: topic filter with a short fade */
-  var chips = document.querySelectorAll('[data-filter]');
-  var items = document.querySelectorAll('[data-tag]');
-  if (chips.length && items.length) {
-    var timer = null;
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        var f = chip.getAttribute('data-filter');
-        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
-        clearTimeout(timer);
-        var show = function (li) { return f === 'all' || li.getAttribute('data-tag') === f; };
-        if (reduce) {
-          items.forEach(function (li) { li.hidden = !show(li); li.classList.remove('is-out'); });
-          return;
-        }
-        items.forEach(function (li) { if (!li.hidden && !show(li)) li.classList.add('is-out'); });
-        timer = setTimeout(function () {
-          items.forEach(function (li) {
-            if (show(li)) {
-              if (li.hidden) { li.classList.add('is-out'); li.hidden = false; }
-            } else {
-              li.hidden = true;
-            }
-          });
-          void document.body.offsetHeight;
-          requestAnimationFrame(function () {
-            items.forEach(function (li) { if (show(li)) li.classList.remove('is-out'); });
-          });
-        }, 260);
-      });
-    });
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function swap(el, on) {
+    if (on && el.hidden) {
+      el.hidden = false;
+      if (!reduce) { el.classList.remove('is-shown'); void el.offsetWidth; el.classList.add('is-shown'); }
+    } else if (!on) {
+      el.hidden = true;
+    }
   }
+
+  /* Comparison bars fill in when they come into view */
+  var bars = document.querySelectorAll('.post-bars');
+  if (bars.length && !reduce && 'IntersectionObserver' in window) {
+    var bio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.remove('is-wait'); bio.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -15% 0px' });
+    bars.forEach(function (b) { b.classList.add('is-wait'); bio.observe(b); });
+  }
+
+  /* Checklist: the answer changes as items are ticked */
+  document.querySelectorAll('.post-check').forEach(function (box) {
+    var min = +box.getAttribute('data-min') || 2;
+    var inputs = box.querySelectorAll('input[type="checkbox"]');
+    var states = box.querySelectorAll('[data-state]');
+    box.addEventListener('change', function () {
+      var n = 0;
+      inputs.forEach(function (i) { if (i.checked) n++; });
+      var s = n === 0 ? 'none' : n < min ? 'low' : 'high';
+      states.forEach(function (el) { swap(el, el.getAttribute('data-state') === s); });
+    });
+  });
+
+  /* Skin type quiz: one question at a time, a click moves on, the keyboard uses «Дальше» */
+  document.querySelectorAll('.post-quiz').forEach(function (q) {
+    var sets = Array.prototype.slice.call(q.querySelectorAll('fieldset'));
+    var dots = q.querySelectorAll('.post-quiz__progress i');
+    var bar = q.querySelector('.post-quiz__bar');
+    var num = q.querySelector('.post-quiz__count b');
+    var nav = q.querySelector('.post-quiz__nav');
+    var back = q.querySelector('.post-quiz__back');
+    var next = q.querySelector('.post-quiz__next');
+    var res = q.querySelector('.post-quiz__res');
+    var hint = q.querySelector('.post-quiz__hint');
+    var results = q.querySelectorAll('[data-type]');
+    var cta = q.querySelector('.post-quiz__cta');
+    var reset = q.querySelector('.post-quiz__reset');
+    var cur = 0, timer = 0, pointer = false;
+    if (!sets.length || !res) return;
+    q.classList.add('is-step');
+    if (hint) hint.hidden = true;
+
+    function type() {
+      var counts = {}, best = '', max = 0, tie = false;
+      sets.forEach(function (fs) {
+        var c = fs.querySelector('input:checked');
+        if (c) counts[c.value] = (counts[c.value] || 0) + 1;
+      });
+      Object.keys(counts).forEach(function (k) {
+        if (counts[k] > max) { max = counts[k]; best = k; tie = false; } else if (counts[k] === max) { tie = true; }
+      });
+      return tie || max < 2 ? 'mixed' : best;
+    }
+
+    function go(i, moveFocus) {
+      cur = i;
+      var done = i >= sets.length;
+      sets.forEach(function (fs, k) { swap(fs, k === i); });
+      dots.forEach(function (d, k) { d.classList.toggle('on', done || k < i || !!sets[k].querySelector('input:checked') && k === i); });
+      if (num) num.textContent = Math.min(i + 1, sets.length);
+      if (bar) bar.hidden = done;
+      if (nav) {
+        swap(nav, !done && (i > 0 || !!sets[i].querySelector('input:checked')));
+        back.style.visibility = i > 0 ? '' : 'hidden';
+        next.hidden = done || !sets[i].querySelector('input:checked');
+      }
+      var t = done ? type() : '';
+      swap(res, done);
+      results.forEach(function (el) { swap(el, el.getAttribute('data-type') === t); });
+      if (cta) swap(cta, done);
+      if (moveFocus) {
+        if (done) res.focus({ preventScroll: true });
+        else (sets[i].querySelector('input:checked') || sets[i].querySelector('input')).focus({ preventScroll: true });
+      }
+    }
+
+    q.addEventListener('pointerdown', function () { pointer = true; });
+    q.addEventListener('keydown', function () { pointer = false; });
+    q.addEventListener('change', function (e) {
+      var i = sets.indexOf(e.target.closest('fieldset'));
+      if (i < 0) return;
+      clearTimeout(timer);
+      if (pointer) {
+        timer = setTimeout(function () { go(i + 1, false); }, reduce ? 0 : 260);
+      } else {
+        go(i, false);
+      }
+    });
+    back.addEventListener('click', function () { clearTimeout(timer); go(Math.max(cur - 1, 0), true); });
+    next.addEventListener('click', function () { clearTimeout(timer); go(cur + 1, true); });
+    if (reset) reset.addEventListener('click', function () {
+      q.querySelectorAll('input:checked').forEach(function (inp) { inp.checked = false; });
+      go(0, true);
+      var top = q.getBoundingClientRect().top;
+      if (top < 0) q.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+    go(0, false);
+  });
 })();
