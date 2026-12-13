@@ -208,7 +208,8 @@
     var playIn = function (art, now) {
       stopVideos();
       var v = art.querySelector('video[data-src]');
-      if (!v || reduce) return;
+      var cn = navigator.connection || {};
+      if (!v || reduce || cn.saveData || /(^|-)2g|3g/.test(cn.effectiveType || '')) return;
       playTimer = setTimeout(function () {
         if (current !== art || !modal.open) return;
         if (!v.src) v.src = v.getAttribute('data-src');
@@ -427,9 +428,15 @@
     if (/^[a-z-]+$/.test(hashSvc) && hashSvc !== 'podbor' && modal.querySelector('[data-svc-panel="' + hashSvc + '"]')) openSvc(hashSvc);
   }
 
-  /* Video capsule: load and play only while visible */
+  /* Video capsule: load and play only while visible, and only once the page itself has loaded.
+     With data saving on or a slow connection the still frame stays instead (the same picture, no 2 MB download) */
   var videos = document.querySelectorAll('video[data-src]');
-  if ('IntersectionObserver' in window) {
+  var conn = navigator.connection || {};
+  var lowData = !!conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || '');
+  if (lowData) { videos = []; }
+  var startVideos = function () {
+    if (document.readyState !== 'complete') { window.addEventListener('load', startVideos, { once: true }); return; }
+    if ('IntersectionObserver' in window) {
     var vio = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         var v = entry.target;
@@ -442,7 +449,9 @@
       });
     }, { rootMargin: '200px 0px' });
     videos.forEach(function (v) { if (!v.closest('.svc-modal')) vio.observe(v); });
-  }
+    }
+  };
+  if (videos.length) startVideos();
 
   /* Reveal on scroll */
   var items = document.querySelectorAll('.reveal, .footer__mark');
