@@ -58,7 +58,7 @@
     drawer.setAttribute('aria-hidden', 'false');
     openBtn.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
-    setTimeout(function () { panel.querySelector('button').focus(); }, 50);
+    setTimeout(function () { panel.focus({ preventScroll: true }); }, 50);
   }
   function closeDrawer() {
     drawerOpen = false;
@@ -129,7 +129,8 @@
     var arts = modal.querySelectorAll('.svc');
     var root = document.documentElement;
     var current = null, closeTimer = null, pushed = false, backPending = false;
-    var onOpen = {};  /* per-window hooks, e.g. reset the picker */
+    var onOpen = {};      /* per-window hooks on opening */
+    var onClosed = [];    /* hooks once the window has fully closed */
     /* a page reloaded while the window was open keeps our mark in history: clear it */
     if (history.state && history.state.svcModal) { try { history.replaceState(null, ''); } catch (err) {} }
 
@@ -146,16 +147,20 @@
     var openSvc = function (id) {
       var art = modal.querySelector('[data-svc-panel="' + id + '"]');
       if (!art) return;
+      /* one window at a time: the picker never replaces a procedure window that is already open */
+      if (id === 'podbor' && modal.open && current && current !== art) return;
       clearTimeout(closeTimer);
       var swap = modal.open && current && current !== art;
       arts.forEach(function (a) { a.hidden = a !== art; });
       if (swap) { art.classList.remove('is-swap'); void art.offsetWidth; art.classList.add('is-swap'); }
       if (onOpen[id]) onOpen[id]();
+      modal.classList.toggle('is-pick', id === 'podbor');
       modal.setAttribute('aria-labelledby', art.querySelector('.svc__title').id);
       current = art;
       mPanel.style.transition = ''; mPanel.style.transform = '';
       overlay.style.transition = ''; overlay.style.opacity = '';
-      if (!modal.open) { lock(true); modal.showModal(); }
+      /* the picker opens in the middle of the screen; procedures open as a sheet on phones */
+      if (!modal.open) { modal.classList.toggle('is-center', id === 'podbor'); lock(true); modal.showModal(); mPanel.focus({ preventScroll: true }); }
       var sc = art.querySelector('.svc__scroll');
       sc.scrollTop = 0;
       /* keep the button in line with the text and the cross clear of the scrollbar */
@@ -180,7 +185,7 @@
       mPanel.style.transition = ''; mPanel.style.transform = '';
       overlay.style.transition = ''; overlay.style.opacity = '';
       clearTimeout(closeTimer);
-      closeTimer = setTimeout(function () { if (modal.open) modal.close(); }, reduce ? 0 : 500);
+      closeTimer = setTimeout(function () { if (modal.open) modal.close(); finish(); }, reduce ? 0 : 500);
     };
     /* close right away; drop our history entry once, so a second tap never leaves the page */
     var requestClose = function () {
@@ -188,14 +193,17 @@
       closeSvc();
     };
 
-    modal.addEventListener('close', function () {
-      /* the close event comes a moment later; if the window was opened again meanwhile, ignore it */
-      if (modal.open) return;
-      modal.classList.remove('is-open');
+    /* after closing: unlock the page and tidy up; runs from the timer and from the close event, whichever is first */
+    var finish = function () {
+      /* if the window was opened again meanwhile, or this already ran, leave it be */
+      if (modal.open || !current) return;
+      modal.classList.remove('is-open', 'is-center', 'is-pick');
       lock(false);
       current = null;
       if (pushed) { pushed = false; if (history.state && history.state.svcModal) { backPending = true; history.back(); } }
-    });
+      onClosed.forEach(function (f) { f(); });
+    };
+    modal.addEventListener('close', finish);
     window.addEventListener('popstate', function () {
       if (backPending) { backPending = false; return; }
       if (pushed) { pushed = false; closeSvc(); }
@@ -221,7 +229,7 @@
     var sy = 0, sx = 0, sdy = 0, ph = 0, lastDy = 0, lastT = 0, vel = 0, drag = false, decided = false, allow = false;
     mPanel.addEventListener('touchstart', function (e) {
       allow = false;
-      if (!phone.matches || !current || e.touches.length > 1) return;
+      if (!phone.matches || !current || e.touches.length > 1 || modal.classList.contains('is-center')) return;
       var sc = current.querySelector('.svc__scroll');
       allow = !(sc.contains(e.target) && sc.scrollTop > 0);
       sy = e.touches[0].clientY; sx = e.touches[0].clientX;
@@ -263,86 +271,95 @@
     mPanel.addEventListener('touchend', endDrag);
     mPanel.addEventListener('touchcancel', endDrag);
 
-    /* «Подбор процедуры»: the visitor taps a goal and sees one procedure that may suit it,
-       with its time; tapping the suggestion opens that procedure's window */
-    var pickArt = modal.querySelector('[data-svc-panel="podbor"]');
-    if (pickArt) {
-      var pOpts = pickArt.querySelectorAll('.pick__opt');
-      var pRes = pickArt.querySelector('.pick__res');
-      var pScroll = pickArt.querySelector('.svc__scroll');
-      onOpen.podbor = function () {
-        pOpts.forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
-        pRes.hidden = true; pRes.classList.remove('is-in');
-      };
-      pOpts.forEach(function (o) {
-        o.addEventListener('click', function () {
-          var id = o.getAttribute('data-pick');
-          var art = modal.querySelector('[data-svc-panel="' + id + '"]');
-          if (!art) return;
-          pOpts.forEach(function (x) { x.setAttribute('aria-pressed', String(x === o)); });
-          var time = art.querySelectorAll('.svc__chip')[1].textContent.replace(/^Время:\s*/, '');
-          pRes.classList.remove('is-in');
-          pRes.querySelector('b').textContent = art.querySelector('.svc__title').textContent;
-          pRes.querySelector('.pick__res-meta').textContent = time + ' · цена по запросу';
-          pRes.querySelector('.pick__res-ic use').setAttribute('href', o.querySelector('use').getAttribute('href'));
-          pRes.setAttribute('data-svc-open', id);
-          pRes.hidden = false;
-          void pRes.offsetWidth;
-          pRes.classList.add('is-in');
-          /* bring the suggestion into view inside the window, never scroll the page */
-          var over = pRes.getBoundingClientRect().bottom + 12 - pScroll.getBoundingClientRect().bottom;
-          if (over > 0) pScroll.scrollBy({ top: over, behavior: reduce ? 'auto' : 'smooth' });
-          fade();
-        });
-      });
-
-      /* When to offer it (first visit only, at most once):
-         - the visitor has read for 35 s (tab in view) and has seen the services, or
-         - reached the end of the page after 15 s, or
-         - on a computer, heads for the tab bar to leave after 12 s.
-         Never after a tap on Telegram / Instagram / phone / Viber, never over another window
-         or the menu, not while the page is scrolling, and not sooner than 8 s after a window closed. */
+    /* «Подбор процедуры»: a short window from Alla with one action, Telegram.
+       It opens by itself only for visitors who look undecided, never for those already writing:
+       1) compared procedures: opened two different procedure windows and closed them without booking;
+       2) scrolled past the whole list of services and spent at least 25 s on the page;
+       3) about to leave: on a computer the cursor goes up to the tab bar (after 15 s);
+          on a phone a fast scroll back up after reading half of the page (after 20 s);
+       4) read to the end of the page (after 20 s);
+       5) or simply spent a minute on the site with the tab in view.
+       Never in the first 15 s, over another window or the menu, while the page scrolls or in a hidden tab.
+       It opens by itself only once: after it has been shown (or opened by the visitor), or after a tap on
+       Telegram, Instagram, phone or Viber anywhere on the site, it never opens by itself again. */
+    if (modal.querySelector('[data-svc-panel="podbor"]')) {
       var KEY = 'alovely_pick';
-      var getMark = function () { try { return localStorage.getItem(KEY); } catch (err) { return 'na'; } };
-      var setMark = function (v) { try { localStorage.setItem(KEY, v); } catch (err) {} };
-      var nudgeOff = !!getMark();
-      var markShown = function () { if (!nudgeOff) { nudgeOff = true; setMark('shown'); } };
-      var openPick = onOpen.podbor;
-      onOpen.podbor = function () { markShown(); openPick(); };
-
+      var pick = (function () {
+        try {
+          var raw = localStorage.getItem(KEY);
+          if (!raw) return {};
+          if (raw === 'contacted') return { done: 1 };
+          if (raw === 'shown') return { n: 1 };
+          var v = JSON.parse(raw);
+          return v && typeof v === 'object' ? v : {};
+        } catch (err) { return null; }  /* no storage: never open by itself */
+      })();
+      var savePick = function () { try { localStorage.setItem(KEY, JSON.stringify(pick)); } catch (err) {} };
+      var due = function () {
+        return !!pick && !pick.done && !pick.n;
+      };
+      var shownNow = false;
+      onOpen.podbor = function () {
+        shownNow = true;
+        if (pick && !pick.done) { pick.n = (pick.n || 0) + 1; pick.t = Date.now(); savePick(); }
+      };
+      var lastNav = 0;
       document.addEventListener('click', function (e) {
-        var a = e.target.closest && e.target.closest('a[href*="t.me/"], a[href*="instagram.com"], a[href^="tel:"], a[href^="viber:"]');
-        if (a && !a.hasAttribute('data-svc-open')) { nudgeOff = true; setMark('contacted'); }
+        if (!e.target.closest) return;
+        if (e.target.closest('a[href^="#"]')) lastNav = Date.now();
+        if (pick && e.target.closest('a[href*="t.me/"], a[href*="instagram.com"], a[href^="tel:"], a[href^="viber:"]')) {
+          pick.done = 1; savePick();
+        }
       }, true);
 
-      if (!nudgeOff) {
+      if (due()) {
         var svcSec = document.getElementById('uslugi');
-        var readSec = 0, seenSvc = false, atEnd = false, lastScroll = 0, lastClose = 0;
         var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-        var calm = function () {
-          return !nudgeOff && !modal.open && !drawerOpen && document.visibilityState === 'visible' &&
-            Date.now() - lastScroll > 1200 && Date.now() - lastClose > 8000;
+        var readSec = 0, lastScroll = 0, lastClose = 0, lastY = window.scrollY, depth = 0, ups = [];
+        var seenAll = false, atEnd = false, leaving = false, compared = false, opened = {}, openedN = 0;
+        var calm = function (afterClose) {
+          return due() && !shownNow && !modal.open && !drawerOpen && document.visibilityState === 'visible' &&
+            readSec >= 15 && Date.now() - lastScroll > 1200 && Date.now() - lastClose > afterClose;
         };
-        var nudge = function () { if (calm()) openSvc('podbor'); };
-        modal.addEventListener('close', function () { if (!modal.open) lastClose = Date.now(); });
+        document.addEventListener('click', function (e) {
+          var btn = e.target.closest && e.target.closest('[data-svc]');
+          if (btn && !opened[btn.getAttribute('data-svc')]) { opened[btn.getAttribute('data-svc')] = 1; openedN += 1; }
+        });
+        onClosed.push(function () {
+          lastClose = Date.now();
+          if (openedN >= 2) compared = true;
+        });
         window.addEventListener('scroll', function () {
-          lastScroll = Date.now();
-          if (!seenSvc && svcSec && svcSec.getBoundingClientRect().top < window.innerHeight * 0.5) seenSvc = true;
-          if (!atEnd && window.scrollY + window.innerHeight > root.scrollHeight - 400) atEnd = true;
+          var y = window.scrollY, now = Date.now(), max = root.scrollHeight - window.innerHeight;
+          lastScroll = now;
+          if (max > 0) depth = Math.max(depth, y / max);
+          if (!seenAll && svcSec && svcSec.getBoundingClientRect().bottom < window.innerHeight) seenAll = true;
+          if (!atEnd && y > max - 400) atEnd = true;
+          if (!fine) {
+            /* a fast flick back towards the top, not caused by a menu link */
+            ups = y < lastY ? ups.concat([[now, lastY - y]]) : [];
+            ups = ups.filter(function (u) { return now - u[0] < 700; });
+            var up = ups.reduce(function (sum, u) { return sum + u[1]; }, 0);
+            if (up > window.innerHeight * 1.2 && depth > 0.5 && readSec >= 20 && now - lastNav > 1500) leaving = true;
+          }
+          lastY = y;
         }, { passive: true });
         var tick = setInterval(function () {
-          if (nudgeOff) { clearInterval(tick); return; }
+          if (!due() || shownNow) { clearInterval(tick); return; }
           if (document.visibilityState === 'visible') readSec += 1;
-          if ((seenSvc && readSec >= 35) || (atEnd && readSec >= 15)) nudge();
+          if ((compared && calm(2500)) ||
+              ((leaving || (seenAll && readSec >= 25) || (atEnd && readSec >= 20) || readSec >= 60) && calm(8000))) {
+            openSvc('podbor');
+          }
         }, 1000);
         if (fine) {
           document.addEventListener('mouseout', function (e) {
-            if (!e.relatedTarget && e.clientY <= 0 && readSec >= 12) nudge();
+            if (!e.relatedTarget && e.clientY <= 0 && calm(8000)) openSvc('podbor');
           });
         }
       }
 
-      /* a direct link to the picker: alovely.pro/#podbor (for Instagram bio or ads) */
+      /* a direct link to the window: alovely.pro/#podbor (for the Instagram bio or ads) */
       if (location.hash === '#podbor') openSvc('podbor');
     }
   }
