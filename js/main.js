@@ -149,6 +149,7 @@
         root.style.paddingRight = ''; header.style.right = '';
       }
     };
+    var enterTimer = null;
     var openSvc = function (id) {
       var art = modal.querySelector('[data-svc-panel="' + id + '"]');
       if (!art) return;
@@ -188,12 +189,13 @@
       mPanel.style.transition = ''; mPanel.style.transform = '';
       overlay.style.transition = ''; overlay.style.opacity = '';
       /* the picker opens in the middle of the screen; procedures open as a sheet on phones */
-      if (!modal.open) { modal.classList.toggle('is-center', id === 'podbor'); lock(true); modal.showModal(); modal.scrollTop = 0; modal.scrollLeft = 0; mPanel.focus({ preventScroll: true }); }
+      if (!modal.open) { modal.classList.toggle('is-center', id === 'podbor'); lock(true); mPanel.inert = true; modal.showModal(); mPanel.inert = false; modal.scrollTop = 0; modal.scrollLeft = 0; mPanel.focus({ preventScroll: true }); }
       var sc = art.querySelector('.svc__scroll');
       sc.scrollTop = 0;
       /* keep the button in line with the text and the cross clear of the scrollbar */
       mPanel.style.setProperty('--sbw', (sc.offsetWidth - sc.clientWidth) + 'px');
       void mPanel.offsetWidth;
+      if (!swap) { modal.classList.add('is-entering'); clearTimeout(enterTimer); enterTimer = setTimeout(function () { modal.classList.remove('is-entering'); }, reduce ? 0 : 560); }
       modal.classList.add('is-open');
       fade();
       playIn(art, swap);
@@ -432,6 +434,28 @@
     var hashSvc = location.hash.slice(1);
     if (/^[a-z-]+$/.test(hashSvc) && hashSvc !== 'podbor' && modal.querySelector('[data-svc-panel="' + hashSvc + '"]')) openSvc(hashSvc);
   }
+
+  /* Photos that are still loading show a soft shimmer in their place, then fade in.
+     Only photos close to the screen are armed, so nothing animates out of sight */
+  (function () {
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var imgs = document.querySelectorAll('.card__media img, .svc__media img, .ab__photo img, .post-card__media img, .post-fig img, .post-end__img img, .cta-band__media img');
+    var arm = function (im) {
+      if (im.complete && im.naturalWidth) return;
+      im.classList.add('is-sk');
+      var done = function (e) {
+        im.classList.remove('is-sk');
+        if (e.type === 'load' && !still) { im.classList.add('sk-in'); setTimeout(function () { im.classList.remove('sk-in'); }, 600); }
+      };
+      im.addEventListener('load', done, { once: true });
+      im.addEventListener('error', done, { once: true });
+    };
+    if (!('IntersectionObserver' in window)) { imgs.forEach(arm); return; }
+    var sio = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) { sio.unobserve(x.target); arm(x.target); } });
+    }, { rootMargin: '200px 0px' });
+    imgs.forEach(function (im) { if (!(im.complete && im.naturalWidth)) sio.observe(im); });
+  })();
 
   /* Video capsule: load and play only while visible, and only once the page itself has loaded.
      With data saving on or a slow connection the still frame stays instead (the same picture, no 2 MB download) */
