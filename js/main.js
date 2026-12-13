@@ -59,6 +59,7 @@
     drawer.setAttribute('aria-hidden', 'false');
     openBtn.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
+    document.documentElement.classList.add('is-drawer');
     setTimeout(function () { panel.focus({ preventScroll: true }); }, 50);
   }
   function closeDrawer() {
@@ -67,6 +68,7 @@
     drawer.setAttribute('aria-hidden', 'true');
     openBtn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    document.documentElement.classList.remove('is-drawer');
     panel.style.transform = '';
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
