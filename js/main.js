@@ -3,7 +3,7 @@
 
   /* Hero entrance */
   var hero = document.querySelector('.hero');
-  setTimeout(function () { hero.classList.add('is-loaded'); }, 60);
+  if (hero) setTimeout(function () { hero.classList.add('is-loaded'); }, 60);
 
   /* Header: compact after scroll, hides on scroll down, returns on scroll up */
   var header = document.getElementById('header');
@@ -362,6 +362,10 @@
       /* a direct link to the window: alovely.pro/#podbor (for the Instagram bio or ads) */
       if (location.hash === '#podbor') openSvc('podbor');
     }
+
+    /* a direct link to a procedure window, e.g. alovely.pro/#chistka from an article */
+    var hashSvc = location.hash.slice(1);
+    if (/^[a-z-]+$/.test(hashSvc) && hashSvc !== 'podbor' && modal.querySelector('[data-svc-panel="' + hashSvc + '"]')) openSvc(hashSvc);
   }
 
   /* Video capsule: load and play only while visible */
