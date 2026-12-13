@@ -34,15 +34,39 @@
   window.addEventListener('resize', update);
   update();
 
-  /* the folding contents closes after a tap on a section */
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* the folding contents opens and closes smoothly, and closes after a tap on a section */
   var inlineToc = document.querySelector('.toc--inline');
   if (inlineToc) {
+    var tocBody = inlineToc.querySelector('nav');
+    var tocAnim = null, tocOpen = inlineToc.open;
+    var foldToc = function (open) {
+      tocOpen = open;
+      /* start from where the panel is right now, also in the middle of a fold */
+      var from = inlineToc.open ? tocBody.getBoundingClientRect().height : 0;
+      var fromO = inlineToc.open ? +getComputedStyle(tocBody).opacity : 0;
+      if (tocAnim) { tocAnim.cancel(); tocAnim = null; }
+      if (reduce || !tocBody.animate) { tocBody.style.overflow = ''; if (open) inlineToc.setAttribute('open', ''); else inlineToc.removeAttribute('open'); return; }
+      inlineToc.setAttribute('open', '');
+      var to = open ? tocBody.scrollHeight : 0;
+      tocBody.style.overflow = 'hidden';
+      tocAnim = tocBody.animate(
+        [{ height: from + 'px', opacity: fromO }, { height: to + 'px', opacity: open ? 1 : 0 }],
+        { duration: open ? 480 : 360, easing: 'cubic-bezier(.16,1,.3,1)' });
+      tocAnim.onfinish = function () {
+        tocAnim = null; tocBody.style.overflow = '';
+        if (!open) inlineToc.removeAttribute('open');
+      };
+    };
+    inlineToc.querySelector('summary').addEventListener('click', function (e) {
+      e.preventDefault();
+      foldToc(!tocOpen);
+    });
     inlineToc.addEventListener('click', function (e) {
-      if (e.target.closest('a')) inlineToc.removeAttribute('open');
+      if (e.target.closest('a') && tocOpen) foldToc(false);
     });
   }
-
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function swap(el, on) {
     if (on && el.hidden) {

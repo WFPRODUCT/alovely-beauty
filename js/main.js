@@ -48,6 +48,7 @@
   /* Mobile drawer: buttons, Esc, swipe to the right to close */
   var drawer = document.getElementById('drawer');
   var panel = drawer.querySelector('.drawer__panel');
+  var dOverlay = drawer.querySelector('.drawer__overlay');
   var openBtn = document.querySelector('[data-drawer-open]');
   var lastFocus = null;
 
@@ -86,11 +87,15 @@
     dx = e.touches[0].clientX - startX;
     var dy = e.touches[0].clientY - startY;
     if (Math.abs(dy) > Math.abs(dx) && dx < 12) return;
-    if (dx > 0) { panel.style.transition = 'none'; panel.style.transform = 'translateX(' + dx + 'px)'; }
+    if (dx > 0) {
+      panel.style.transition = 'none'; panel.style.transform = 'translateX(' + dx + 'px)';
+      dOverlay.style.transition = 'none'; dOverlay.style.opacity = String(1 - Math.min(1, dx / panel.offsetWidth));
+    }
   }, { passive: true });
   panel.addEventListener('touchend', function () {
+    if (!dragging) return;
     dragging = false;
-    panel.style.transition = '';
+    panel.style.transition = ''; dOverlay.style.transition = ''; dOverlay.style.opacity = '';
     if (dx > panel.offsetWidth * 0.25) closeDrawer();
     else panel.style.transform = '';
   });
@@ -149,6 +154,29 @@
       if (!art) return;
       /* one window at a time: the picker never replaces a procedure window that is already open */
       if (id === 'podbor' && modal.open && current && current !== art) return;
+      /* the sheet slides in only with its photo ready: a photo that pops in mid-slide makes the opening jerk.
+         Wait for it for a moment at most; if it is still on its way, it fades in softly once it arrives */
+      var im = art.querySelector('.svc__media img');
+      if (!modal.open && im && !art.hasAttribute('data-ready')) {
+        var went = false;
+        var go = function (late) {
+          if (went) return;
+          went = true;
+          art.setAttribute('data-ready', '');
+          if (late && !(im.complete && im.naturalWidth)) {
+            im.classList.add('is-wait');
+            var show = function () { im.classList.remove('is-wait'); };
+            im.addEventListener('load', show, { once: true });
+            im.addEventListener('error', show, { once: true });
+          }
+          if (!modal.open) openSvc(id);
+        };
+        if (im.loading === 'lazy') im.loading = 'eager';
+        if (im.decode) im.decode().then(function () { go(false); }, function () { go(true); });
+        else if (im.complete) go(false);
+        setTimeout(function () { go(true); }, 220);
+        return;
+      }
       clearTimeout(closeTimer);
       var swap = modal.open && current && current !== art;
       arts.forEach(function (a) { a.hidden = a !== art; });
@@ -168,8 +196,38 @@
       void mPanel.offsetWidth;
       modal.classList.add('is-open');
       fade();
+      playIn(art, swap);
       if (!pushed) { try { history.pushState({ svcModal: 1 }, ''); pushed = true; } catch (err) {} }
     };
+    /* a video in the window loads and plays after the slide-in, so it never competes with the animation */
+    var playTimer = null;
+    var stopVideos = function () {
+      clearTimeout(playTimer);
+      modal.querySelectorAll('video').forEach(function (v) { if (!v.paused) v.pause(); });
+    };
+    var playIn = function (art, now) {
+      stopVideos();
+      var v = art.querySelector('video[data-src]');
+      if (!v || reduce) return;
+      playTimer = setTimeout(function () {
+        if (current !== art || !modal.open) return;
+        if (!v.src) v.src = v.getAttribute('data-src');
+        var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+      }, now ? 80 : 560);
+    };
+    /* the window photos load quietly once the services come close, so a window rarely has to wait */
+    var warmSvc = function () {
+      /* after the page itself has loaded, so the first screen is never slowed down */
+      if (document.readyState !== 'complete') { window.addEventListener('load', warmSvc, { once: true }); return; }
+      modal.querySelectorAll('.svc__media img[loading="lazy"]').forEach(function (img) { img.loading = 'eager'; });
+    };
+    var svcNear = document.getElementById('uslugi');
+    if (svcNear && 'IntersectionObserver' in window) {
+      var wio = new IntersectionObserver(function (en) {
+        if (en.some(function (x) { return x.isIntersecting; })) { wio.disconnect(); warmSvc(); }
+      }, { rootMargin: '250px 0px' });
+      wio.observe(svcNear);
+    } else { warmSvc(); }
     /* soft fade above the button only while there is more text below */
     var fade = function () {
       if (!current) return;
@@ -181,6 +239,7 @@
     window.addEventListener('resize', fade);
     var closeSvc = function () {
       if (!modal.open) return;
+      stopVideos();
       modal.classList.remove('is-open');
       mPanel.style.transition = ''; mPanel.style.transform = '';
       overlay.style.transition = ''; overlay.style.opacity = '';
@@ -382,7 +441,7 @@
         }
       });
     }, { rootMargin: '200px 0px' });
-    videos.forEach(function (v) { vio.observe(v); });
+    videos.forEach(function (v) { if (!v.closest('.svc-modal')) vio.observe(v); });
   }
 
   /* Reveal on scroll */

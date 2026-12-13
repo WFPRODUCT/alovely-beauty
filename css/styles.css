@@ -130,10 +130,10 @@ h1,h2,h3,p{margin:0}
 .menu-btn{display:none}
 
 /* ---------- Drawer (mobile) ---------- */
-.drawer{position:fixed;inset:0;z-index:60;visibility:hidden;pointer-events:none}
+.drawer{position:fixed;inset:0;z-index:60;visibility:hidden;pointer-events:none;transition:visibility 0s linear .6s}
 .drawer__overlay{position:absolute;inset:0;background:rgba(10,10,12,.42);opacity:0;transition:opacity .45s var(--ease)}
 .drawer__panel{position:absolute;top:8px;right:8px;bottom:8px;width:min(calc(100vw - 32px),380px);border-radius:var(--r-md);background:rgba(25,25,27,.92);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;padding:12px 22px 22px;transform:translateX(calc(100% + 16px));transition:transform .6s var(--ease-out);touch-action:pan-y}
-.drawer.is-open{visibility:visible;pointer-events:auto}
+.drawer.is-open{visibility:visible;pointer-events:auto;transition-delay:0s}
 .drawer.is-open .drawer__overlay{opacity:1}
 .drawer.is-open .drawer__panel{transform:none}
 .drawer__top{display:flex;align-items:center;justify-content:space-between;height:48px;margin-bottom:32px}
@@ -280,6 +280,10 @@ html.is-locked{overflow:hidden}
 .svc[hidden]{display:none}
 .svc__media{position:relative;border-radius:calc(var(--r-lg) - 10px);overflow:hidden;background:#E9E9E6}
 .svc__media img,.svc__media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.svc__media img{transition:opacity .45s var(--ease)}
+.svc__media img.is-wait{opacity:0}
+.svc-modal[open] .svc-modal__panel{will-change:transform}
+.svc-modal[open] .svc-modal__overlay{will-change:opacity}
 .svc__body{position:relative;display:flex;flex-direction:column;min-height:0}
 .svc__scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:26px 26px 6px 20px;scrollbar-width:thin;scrollbar-color:#D6D6D3 transparent}
 .svc__title{margin-top:12px;padding-right:44px;font-size:clamp(26px,2.5vw,34px);font-weight:500;line-height:1.15;letter-spacing:-.03em}
