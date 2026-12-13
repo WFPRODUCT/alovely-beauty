@@ -2,6 +2,7 @@
   /* Contents: highlight the section being read */
   var heads = Array.prototype.slice.call(document.querySelectorAll('.prose h2[id]'));
   var tocLinks = document.querySelectorAll('.toc a[href^="#"]');
+  var sideList = document.querySelector('.toc--side ol');
   var bar = document.querySelector('.cta-bar');
   var hero = document.querySelector('.phero');
   var stops = Array.prototype.slice.call(document.querySelectorAll('.post-end, .footer'));
@@ -18,6 +19,12 @@
       if (id !== active) {
         active = id;
         tocLinks.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + id); });
+        /* a contents list that scrolls inside its frame keeps the current section in view */
+        var cur = sideList && id ? sideList.querySelector('a[href="#' + id + '"]') : null;
+        if (cur && sideList.scrollHeight > sideList.clientHeight) {
+          var lt = cur.getBoundingClientRect().top - sideList.getBoundingClientRect().top + sideList.scrollTop, lb = lt + cur.offsetHeight;
+          if (lt < sideList.scrollTop || lb > sideList.scrollTop + sideList.clientHeight) sideList.scrollTo({ top: Math.max(0, lt - sideList.clientHeight / 3), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        }
       }
     }
     /* booking bar on phones: after the hero, hidden again near the closing block and the footer */
