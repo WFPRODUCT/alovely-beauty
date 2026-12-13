@@ -438,19 +438,44 @@
   }
 
   /* Photos that are still loading show a soft shimmer in their place, then fade in.
-     Only photos close to the screen are armed, so nothing animates out of sight */
+     Only photos close to the screen are armed, so nothing animates out of sight.
+     A photo that fails (a dropped connection, an empty answer from the server) is asked for again
+     twice under a fresh address; if it still fails, its place stays a calm plain block
+     instead of the browser's broken-picture icon */
   (function () {
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var bust = function (u, n) { u = u.replace(/[?&]r=\d+$/, ''); return u + (u.indexOf('?') < 0 ? '?' : '&') + 'r=' + n; };
+    var bustSet = function (set, n) {
+      return set.split(',').map(function (p) { p = p.trim(); var i = p.indexOf(' '); return i < 0 ? bust(p, n) : bust(p.slice(0, i), n) + p.slice(i); }).join(', ');
+    };
+    var retry = function (im) {
+      if (!im.getAttribute('src') || im.classList.contains('is-off')) return;
+      var n = (+im.getAttribute('data-try') || 0) + 1;
+      var pic = im.parentNode && im.parentNode.tagName === 'PICTURE' ? im.parentNode : null;
+      if (n > 2) {
+        im.classList.remove('is-sk');
+        im.classList.add('is-off');
+        (pic ? pic.parentNode : im.parentNode).classList.add('has-off');
+        return;
+      }
+      im.setAttribute('data-try', n);
+      setTimeout(function () {
+        if (pic) pic.querySelectorAll('source[srcset]').forEach(function (s) { s.srcset = bustSet(s.getAttribute('srcset'), n); });
+        if (im.getAttribute('srcset')) im.srcset = bustSet(im.getAttribute('srcset'), n);
+        im.src = bust(im.getAttribute('src'), n);
+      }, 700 * n);
+    };
+    document.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'IMG') retry(e.target); }, true);
+    document.querySelectorAll('img').forEach(function (im) { if (im.complete && !im.naturalWidth) retry(im); });
+
     var imgs = document.querySelectorAll('.card__media img, .svc__media img, .ab__photo img, .post-card__media img, .post-fig img, .post-end__img img, .cta-band__media img');
     var arm = function (im) {
-      if (im.complete && im.naturalWidth) return;
+      if ((im.complete && im.naturalWidth) || im.classList.contains('is-off')) return;
       im.classList.add('is-sk');
-      var done = function (e) {
+      im.addEventListener('load', function () {
         im.classList.remove('is-sk');
-        if (e.type === 'load' && !still) { im.classList.add('sk-in'); setTimeout(function () { im.classList.remove('sk-in'); }, 600); }
-      };
-      im.addEventListener('load', done, { once: true });
-      im.addEventListener('error', done, { once: true });
+        if (!still) { im.classList.add('sk-in'); setTimeout(function () { im.classList.remove('sk-in'); }, 600); }
+      }, { once: true });
     };
     if (!('IntersectionObserver' in window)) { imgs.forEach(arm); return; }
     var sio = new IntersectionObserver(function (en) {
