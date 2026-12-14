@@ -313,6 +313,8 @@
 @media (max-width:640px){
   .phero{padding-top:calc(var(--header-h) + 12px + 32px);padding-bottom:28px}
     .phero__h1{margin-top:14px;font-size:clamp(28px,8.2vw,36px);line-height:1.12}
+  /* a heading with a very long word gets a little smaller, so the word always fits the screen */
+  .phero__h1--long{font-size:min(clamp(28px,8.2vw,36px),calc((100vw - 60px) / 10.4))}
   .phero__lead{margin-top:14px}
   .phero__meta{margin-top:20px;gap:10px 18px;font-size:12.5px}
   .phero__cover{aspect-ratio:3/2;border-radius:18px}
@@ -351,6 +353,13 @@
 }
 @media (max-width:360px){
   .post-cta{padding:20px 16px 16px}
+}
+/* the narrowest screens (a folded phone, 280px): a slightly smaller heading, table cells with the column name above the value */
+@media (max-width:300px){
+  .phero__h1{font-size:25px}
+  .phero__h1--long{font-size:min(25px,calc((100vw - 60px) / 10.4))}
+  .tbl td{grid-template-columns:minmax(0,1fr);row-gap:2px}
+  .post-faq .qa__q{font-size:14.5px}
 }
 @media (max-width:760px){
   .post-timeline{grid-template-columns:minmax(0,1fr)}
@@ -410,4 +419,14 @@
   .prose .post-prod{grid-template-columns:92px minmax(0,1fr);grid-template-areas:"img head" "text text";column-gap:16px;align-items:center;padding:16px}
   .post-prod__head{align-self:center}
   .post-prod__text{margin-top:14px}
+}
+/* on the narrowest phones the type line goes above the photo and the name, so a long word never runs past the card */
+@media (max-width:380px){
+  .prose .post-prod{grid-template-areas:"type type" "img head" "text text"}
+  .post-prod__head{display:contents}
+  .post-prod__type{grid-area:type;margin-bottom:12px}
+  .prose .post-prod h3{grid-area:head;margin-top:0;overflow-wrap:break-word}
+}
+@media (max-width:340px){
+  .prose .post-prod{grid-template-columns:72px minmax(0,1fr);column-gap:14px}
 }

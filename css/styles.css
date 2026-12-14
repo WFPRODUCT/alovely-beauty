@@ -849,6 +849,9 @@ html.is-locked,html.is-drawer{scrollbar-width:none}html.is-locked::-webkit-scrol
 
 @media (max-width:300px){
   .btn{padding:0 12px;gap:8px}
+  .qa__q{gap:10px;padding:12px 12px 12px 10px;font-size:14.5px}
+  .qa__ic{width:32px;height:32px}
+  .qa__ic .icon{width:15px;height:15px}
 }
 /* the window box never shows a scrollbar; the text keeps its own once the sheet has arrived */
 .svc-modal{scrollbar-width:none}.svc-modal::-webkit-scrollbar{display:none}
