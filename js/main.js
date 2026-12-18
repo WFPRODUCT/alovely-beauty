@@ -115,6 +115,8 @@
     var pics = [].slice.call(dd.querySelectorAll('.nav-dd__media img'));
     var picLinks = [].slice.call(dd.querySelectorAll('.nav-dd__list .nsvc'));
     var picsAsked = false;
+    /* a procedure with its own page is a plain link (data-pic names its photo); the others open the window (data-svc-open) */
+    var picId = function (a) { return a.getAttribute('data-pic') || a.getAttribute('data-svc-open'); };
     var loadPics = function () {
       if (picsAsked) return;
       picsAsked = true;
@@ -125,10 +127,10 @@
     };
     var showPic = function (id) {
       pics.forEach(function (im) { im.classList.toggle('is-on', im.getAttribute('data-for') === id); });
-      picLinks.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('data-svc-open') === id); });
+      picLinks.forEach(function (a) { a.classList.toggle('is-active', picId(a) === id); });
     };
     picLinks.forEach(function (a) {
-      var id = a.getAttribute('data-svc-open');
+      var id = picId(a);
       a.addEventListener('pointerenter', function () { showPic(id); });
       a.addEventListener('focus', function () { showPic(id); });
     });

@@ -758,6 +758,8 @@ html.is-locked,html.is-drawer{scrollbar-width:none}html.is-locked::-webkit-scrol
   .hero__in{padding-top:calc(var(--header-h) + 30px)}
   .hero__content{margin:0;text-align:left}
   .hero .h1{font-size:clamp(28px,9vw,38px);margin-bottom:14px}
+  /* a heading with a long word (Карбокситерапия) shrinks with the screen so the word never runs off it */
+  .hero .h1--long{font-size:min(38px,calc((100vw - 48px) / 10))}
   .hero .lead{margin:0 0 20px;font-size:14px;line-height:1.45;max-width:36ch}
   .hero__cta{justify-content:flex-start}
   .hero__more{display:none}
@@ -1188,6 +1190,17 @@ img.is-off{opacity:0}.has-off{background-color:#ECEAE6}
 .plan__foot{margin-top:auto;padding-top:28px}
 .plan__foot .btn{width:100%}
 .js .plans .plan:nth-child(2){transition-delay:.1s}
+/* service pages, «Что входит»: the procedure photo beside the graphite price card, in the same gray container */
+.proc__photo{position:relative;overflow:hidden;min-height:320px;border-radius:calc(var(--r-lg) - 10px);background:var(--paper)}
+.proc__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.proc__note{margin:22px 0 0;font-size:13px;line-height:1.5;color:rgba(255,255,255,.5)}
+.js .plans .proc__photo+.plan{transition-delay:.1s}
+/* service pages: the other procedures are links to their pages, the «Подробнее» line is part of the card */
+a.card__link{color:inherit;text-decoration:none}
+a.card__link:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px}
+a.card__link .card__more::after{content:none}
+/* procedure window on the home page: «Записаться» and «Подробнее» side by side */
+.svc__foot--two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 @media (max-width:760px){
   /* on phones the steps go one under another, still centred */
   .flow{--g:64px;grid-template-columns:minmax(0,1fr);max-width:420px}
@@ -1195,6 +1208,8 @@ img.is-off{opacity:0}.has-off{background-color:#ECEAE6}
     background:linear-gradient(90deg,rgba(185,166,135,0),rgba(185,166,135,.6) 50%,rgba(185,166,135,0))}
   .flow__node{margin-bottom:14px}
   .plans{grid-template-columns:minmax(0,1fr);max-width:560px}
+  .proc{grid-auto-rows:auto}
+  .proc__photo{min-height:0;aspect-ratio:4/3}
 }
 @media (max-width:640px){
   .hero__crumbs{margin-bottom:14px}
