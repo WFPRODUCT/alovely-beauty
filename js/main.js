@@ -81,6 +81,16 @@
     if (e.key === 'Escape' && drawerOpen) closeDrawer();
   });
 
+  /* phone menu photos: fetched as soon as the menu opens, shown with a fade once loaded */
+  var dmPics = drawer.querySelectorAll('.drawer__svc img');
+  dmPics.forEach(function (im) {
+    function on() { im.classList.add('is-ld'); }
+    if (im.complete && im.naturalWidth) on(); else im.addEventListener('load', on, { once: true });
+  });
+  openBtn.addEventListener('click', function () {
+    dmPics.forEach(function (im) { im.loading = 'eager'; });
+  }, { once: true });
+
   /* phone menu: «Услуги» unfolds the list of procedures */
   var dmBtn = drawer.querySelector('.drawer__dd-btn');
   if (dmBtn) {
