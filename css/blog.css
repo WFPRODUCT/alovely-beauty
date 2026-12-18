@@ -33,7 +33,7 @@
 .phero__cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fx,50%) var(--fy,50%)}
 
 /* ---------- Article layout ---------- */
-.post{display:grid;grid-template-columns:minmax(0,720px) 300px;justify-content:space-between;gap:64px;padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(64px,7vw,104px)}
+.post{display:grid;grid-template-columns:minmax(0,720px) 300px;justify-content:space-between;gap:64px;padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(48px,5.5vw,80px)}
 .post__main{min-width:0}
 .post__side{position:relative;min-width:0}
 .side-sticky{position:sticky;top:92px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 112px);overflow:auto;scrollbar-width:none}
@@ -172,7 +172,10 @@
 .btn--soft-light:hover{background:rgba(255,255,255,.17)}
 
 /* «Читайте также» */
-.related{padding:clamp(64px,7vw,104px) 0;background:var(--paper);margin:0 var(--frame);border-radius:var(--r-lg)}
+.related{padding:clamp(48px,5.5vw,80px) 0;background:var(--paper);margin:0 var(--frame);border-radius:var(--r-lg)}
+/* on the grey block the link pill is white */
+.related .link-arrow{background:#fff}
+@media (hover:hover){.related .link-arrow:hover{background:#fff}}
 .related__head{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:clamp(28px,3vw,40px);text-align:center}
 .related__head .h2{font-size:clamp(28px,3.2vw,44px)}
 
@@ -186,7 +189,7 @@
 .cta-bar .btn{flex:none;min-height:42px;padding:0 16px}
 
 /* ---------- Blog list ---------- */
-.blog{padding:clamp(40px,5vw,64px) 0 clamp(72px,8vw,120px)}
+.blog{padding:clamp(40px,5vw,64px) 0 var(--section)}
 .post-grid--blog>li.is-feature{grid-column:1/-1}
 .is-feature .post-card{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:stretch}
 .is-feature .post-card__media{aspect-ratio:auto;min-height:340px}
@@ -331,6 +334,18 @@
   .post-cards>div{padding:18px}
   .post-cta{flex-direction:column;align-items:stretch;padding:22px 20px 20px}
   .post-cta .btn{width:100%}
+  .post-faq{margin-top:44px}
+  .post-faq .qa__q{min-height:66px;font-size:15.5px}
+  .post-end{grid-template-columns:minmax(0,1fr);gap:0;padding:8px}
+  .post-end__img{aspect-ratio:16/10}
+  .post-end__img img{object-position:62% 24%}
+  .post-end__body{padding:20px 14px 14px}
+  .post-end__btns .btn{width:100%}
+  .related__head{gap:10px}
+  .page-post .footer{padding-bottom:96px}
+}
+/* tables become cards up to 800px: with four columns they no longer fit the text column there */
+@media (max-width:800px){
   /* tables turn into cards: every row is a card, every cell gets its column name */
   .tbl{box-shadow:none;border-radius:0;overflow:visible}
   .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -341,15 +356,6 @@
   .tbl td::before{content:attr(data-label);font-size:13.5px;line-height:1.5;color:var(--ink-3)}
   .tbl td:first-child{display:block;padding:14px 0 12px;border-top:0;font-size:17.5px;line-height:1.3;letter-spacing:-.01em}
   .tbl td:first-child::before{display:none}
-  .post-faq{margin-top:44px}
-  .post-faq .qa__q{min-height:66px;font-size:15.5px}
-  .post-end{grid-template-columns:minmax(0,1fr);gap:0;padding:8px}
-  .post-end__img{aspect-ratio:16/10}
-  .post-end__img img{object-position:62% 24%}
-  .post-end__body{padding:20px 14px 14px}
-  .post-end__btns .btn{width:100%}
-  .related__head{gap:10px}
-  .page-post .footer{padding-bottom:96px}
 }
 @media (max-width:360px){
   .post-cta{padding:20px 16px 16px}
@@ -429,4 +435,65 @@
 }
 @media (max-width:340px){
   .prose .post-prod{grid-template-columns:72px minmax(0,1fr);column-gap:14px}
+}
+
+/* ---------- cosmetics page (/kosmetika/) ---------- */
+.kos-jump{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:28px 0 0;padding:0}
+.kos-jump a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px 0 13px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:13.5px;font-weight:500;color:#fff;transition:background-color .4s var(--ease)}
+@media (hover:hover){.kos-jump a:hover{background:rgba(255,255,255,.16)}}
+.kos-brands>.container{display:flex;flex-direction:column;gap:clamp(64px,8vw,120px)}
+.brand{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(24px,3vw,48px);align-items:center;scroll-margin-top:calc(var(--header-h) + 24px)}
+.brand__media{grid-column:1/6;grid-row:1;position:relative;aspect-ratio:1;border-radius:var(--r-lg);overflow:hidden;background:var(--paper)}
+.brand__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.brand__body{grid-column:7/13;grid-row:1;min-width:0}
+.brand:nth-child(even) .brand__media{grid-column:8/13}
+.brand:nth-child(even) .brand__body{grid-column:1/7}
+.brand__chip{display:flex;width:fit-content;align-items:center;gap:8px;height:32px;margin-top:20px;padding:0 14px 0 11px;border-radius:999px;background:var(--paper);font-size:13px;font-weight:500;line-height:1;color:var(--ink);white-space:nowrap}
+.brand__chip .flag{width:15px;height:15px}
+.kos-jump .flag{width:15px;height:15px;outline-color:rgba(255,255,255,.2)}
+.brand__h2{margin-top:0;font-size:clamp(28px,3vw,42px)}
+.brand__lead{margin-top:20px;max-width:58ch;font-size:15.5px;line-height:1.6;color:var(--ink-2)}
+.brand__list{display:grid;gap:12px;list-style:none;margin:26px 0 0;padding:0}
+.brand__list li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;font-size:15px;line-height:1.5;color:var(--ink)}
+.brand__list .icon{width:26px;height:26px;margin-top:-1px;padding:6px;border-radius:50%;background:var(--paper);color:#8F7B5C;stroke-width:2.2}
+.brand__lines{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.brand__label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.brand__lines ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:12px 0 0;padding:0}
+.brand__lines li{display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;color:var(--ink-2);white-space:nowrap}
+.brand__site{margin-top:14px}
+.kos-note{font-size:12.5px;line-height:1.5;color:var(--ink-3);text-align:center}
+@media (max-width:960px){
+  .brand{grid-template-columns:minmax(0,1fr);row-gap:28px}
+  .brand__media,.brand:nth-child(even) .brand__media{grid-column:1;grid-row:1;aspect-ratio:4/3}
+  .brand__body,.brand:nth-child(even) .brand__body{grid-column:1;grid-row:2}
+}
+@media (max-width:640px){
+  .brand{row-gap:22px}
+  .brand__media{border-radius:20px}
+  .brand__chip{margin-top:14px;height:30px;padding:0 13px 0 10px;gap:7px;font-size:12.5px}
+  .brand__chip .flag{width:14px;height:14px}
+  .brand__lead{font-size:15px}
+  .brand__list li{font-size:14.5px}
+}
+@media (max-width:440px){
+  .kos-jump a{min-height:38px;padding:0 13px 0 11px;font-size:13px}
+}
+@media (max-width:360px){
+  .brand__lines li{height:30px;padding:0 11px;font-size:12.5px}
+  .brand__site{white-space:normal}
+}
+
+/* the logo mark as a large static watermark on the right of the list heroes (Статьи, Косметика, Работы):
+   much bigger than the banner, so it is cut by its edges; soft gold that shows faintly at the top right
+   and sinks into the graphite towards the text */
+.phero__mark{position:absolute;z-index:-1;top:50%;right:clamp(-260px,-14vw,-120px);width:clamp(620px,64vw,1000px);aspect-ratio:39/39.5;transform:translateY(-47%);pointer-events:none;
+  -webkit-mask:url(/img/mark.svg) center/contain no-repeat;mask:url(/img/mark.svg) center/contain no-repeat;
+  background:linear-gradient(205deg,rgba(205,183,146,.17) 0%,rgba(205,183,146,.08) 38%,rgba(205,183,146,.02) 62%,rgba(205,183,146,0) 80%)}
+@media (max-width:960px){
+  /* phones and tablets: the text runs over the whole banner, so the mark is almost invisible at the top
+     and shows only towards the bottom, under the brand chips */
+  .phero__mark{right:-240px;width:640px;background:linear-gradient(0deg,rgba(205,183,146,.15) 0%,rgba(205,183,146,.06) 30%,rgba(205,183,146,.015) 50%,rgba(205,183,146,0) 62%)}
+}
+@media (max-width:640px){
+  .phero__mark{right:-210px;width:520px;transform:translateY(-40%)}
 }

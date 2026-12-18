@@ -19,7 +19,7 @@
 <link rel="preload" href="fonts/jost-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=134">
+<link rel="stylesheet" href="css/styles.css?v=148">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alovely.pro/">
 <meta property="og:locale" content="ru_RU">
@@ -93,6 +93,9 @@
   <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
   <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-bubbles" viewBox="0 0 24 24"><path d="M7.2 14.8a2 2 0 0 1 2 2"/><circle cx="18.5" cy="8.5" r="3.5"/><circle cx="7.5" cy="16.5" r="5.5"/><circle cx="7.5" cy="4.5" r="2.5"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></symbol>
@@ -110,6 +113,8 @@
   <symbol id="i-scan-face" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></symbol>
   <symbol id="i-flower" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"/><circle cx="12" cy="8" r="2"/><path d="M12 10v12"/><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5"/><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5"/></symbol>
   <symbol id="i-message" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
 </svg>
 
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -119,12 +124,23 @@
     <div class="header__bar">
       <a class="logo" href="#top" aria-label="Alovely Beauty — на главную"><span class="logo__word">Alovely</span></a>
       <nav class="nav" aria-label="Основное меню">
-        <a href="#uslugi">Услуги</a>
+        <div class="nav-dd" data-nav-dd>
+          <a class="nav-dd__btn" href="#uslugi" aria-expanded="false" aria-controls="nav-svc">Услуги<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
+          <div class="nav-dd__wrap" id="nav-svc">
+            <ul class="nav-dd__list" aria-label="Услуги">
+              <li><a class="nsvc" href="#chistka" data-svc-open="chistka"><span class="nsvc__ic" aria-hidden="true"><svg class="icon"><use href="#i-scan-face"/></svg></span><span class="nsvc__txt"><span class="nsvc__t">Чистка лица</span> <span class="nsvc__d">Очищение кожи и&nbsp;удаление комедонов</span></span><span class="nsvc__ph"><img src="/img/menu/chistka-176.webp" width="176" height="132" alt="" loading="lazy" decoding="async" fetchpriority="low"></span></a></li>
+              <li><a class="nsvc" href="#karboksiterapiya" data-svc-open="karboksiterapiya"><span class="nsvc__ic" aria-hidden="true"><svg class="icon"><use href="#i-bubbles"/></svg></span><span class="nsvc__txt"><span class="nsvc__t">Карбокситерапия</span> <span class="nsvc__d">Улучшение внешнего вида кожи</span></span><span class="nsvc__ph"><img src="/img/menu/karboksiterapiya-176.webp" width="176" height="132" alt="" loading="lazy" decoding="async" fetchpriority="low"></span></a></li>
+              <li><a class="nsvc" href="#massazh" data-svc-open="massazh"><span class="nsvc__ic" aria-hidden="true"><svg class="icon"><use href="#i-hand-heart"/></svg></span><span class="nsvc__txt"><span class="nsvc__t">Массаж лица</span> <span class="nsvc__d">Расслабляющий уход для&nbsp;лица</span></span><span class="nsvc__ph"><img src="/img/menu/massazh-176.webp" width="176" height="132" alt="" loading="lazy" decoding="async" fetchpriority="low"></span></a></li>
+              <li><a class="nsvc" href="#uhod" data-svc-open="uhod"><span class="nsvc__ic" aria-hidden="true"><svg class="icon"><use href="#i-droplet"/></svg></span><span class="nsvc__txt"><span class="nsvc__t">Уходовые процедуры</span> <span class="nsvc__d">Увлажнение и&nbsp;питание кожи</span></span><span class="nsvc__ph"><img src="/img/menu/uhod-176.webp" width="176" height="132" alt="" loading="lazy" decoding="async" fetchpriority="low"></span></a></li>
+              <li><a class="nsvc" href="#pilingi" data-svc-open="pilingi"><span class="nsvc__ic" aria-hidden="true"><svg class="icon"><use href="#i-layers"/></svg></span><span class="nsvc__txt"><span class="nsvc__t">Пилинги</span> <span class="nsvc__d">Обновление и&nbsp;выравнивание тона</span></span><span class="nsvc__ph"><img src="/img/menu/pilingi-176.webp" width="176" height="132" alt="" loading="lazy" decoding="async" fetchpriority="low"></span></a></li>
+              <li><a class="nsvc" href="#domashniy-uhod" data-svc-open="domashniy-uhod"><span class="nsvc__ic" aria-hidden="true"><svg class="icon"><use href="#i-house"/></svg></span><span class="nsvc__txt"><span class="nsvc__t">Подбор домашнего ухода</span> <span class="nsvc__d">Рекомендации по&nbsp;ежедневному уходу</span></span><span class="nsvc__ph"><img src="/img/menu/domashniy-uhod-176.webp" width="176" height="132" alt="" loading="lazy" decoding="async" fetchpriority="low"></span></a></li>
+            </ul>
+          </div>
+        </div>
         <a href="#obo-mne">Обо мне</a>
         <a href="#zapis">Адрес</a>
-        <a href="#faq">Вопросы</a>
-        <a href="/stati/">Статьи</a>
-        <a href="#kontakty">Контакты</a>
+        <a href="/kosmetika/">Косметика</a>
+        <a href="/raboty/">До и после</a>
       </nav>
       <div class="header__actions">
         <a class="icon-btn icon-btn--ig" href="https://www.instagram.com/alovely_beauty/" target="_blank" rel="noopener" aria-label="Instagram @alovely_beauty"><svg class="icon"><use href="#i-instagram"/></svg></a>
@@ -143,12 +159,26 @@
       <button class="icon-btn" type="button" aria-label="Закрыть меню" data-drawer-close><svg class="icon"><use href="#i-x"/></svg></button>
     </div>
     <nav class="drawer__nav" aria-label="Мобильное меню">
-      <a href="#uslugi" data-drawer-close>Услуги<svg class="icon"><use href="#i-arrow-right"/></svg></a>
+      <div class="drawer__dd">
+        <button class="drawer__dd-btn" type="button" aria-expanded="false" aria-controls="drawer-svc">Услуги<svg class="icon"><use href="#i-chevron-down"/></svg></button>
+        <div class="drawer__dd-body" id="drawer-svc" inert>
+          <div class="drawer__dd-in">
+            <ul class="drawer__svc">
+              <li><a class="nsvc" href="#chistka" data-svc-open="chistka" data-drawer-close><span class="nsvc__ic" aria-hidden="true"><svg class="icon"><use href="#i-scan-face"/></svg></span><span class="nsvc__txt"><span class="nsvc__t">Чистка лица</span> <span class="nsvc__d">Очищение кожи и&nbsp;удаление комедонов</span></span></a></li>
+              <li><a class="nsvc" href="#karboksiterapiya" data-svc-open="karboksiterapiya" data-drawer-close><span class="nsvc__ic" aria-hidden="true"><svg class="icon"><use href="#i-bubbles"/></svg></span><span class="nsvc__txt"><span class="nsvc__t">Карбокситерапия</span> <span class="nsvc__d">Улучшение внешнего вида кожи</span></span></a></li>
+              <li><a class="nsvc" href="#massazh" data-svc-open="massazh" data-drawer-close><span class="nsvc__ic" aria-hidden="true"><svg class="icon"><use href="#i-hand-heart"/></svg></span><span class="nsvc__txt"><span class="nsvc__t">Массаж лица</span> <span class="nsvc__d">Расслабляющий уход для&nbsp;лица</span></span></a></li>
+              <li><a class="nsvc" href="#uhod" data-svc-open="uhod" data-drawer-close><span class="nsvc__ic" aria-hidden="true"><svg class="icon"><use href="#i-droplet"/></svg></span><span class="nsvc__txt"><span class="nsvc__t">Уходовые процедуры</span> <span class="nsvc__d">Увлажнение и&nbsp;питание кожи</span></span></a></li>
+              <li><a class="nsvc" href="#pilingi" data-svc-open="pilingi" data-drawer-close><span class="nsvc__ic" aria-hidden="true"><svg class="icon"><use href="#i-layers"/></svg></span><span class="nsvc__txt"><span class="nsvc__t">Пилинги</span> <span class="nsvc__d">Обновление и&nbsp;выравнивание тона</span></span></a></li>
+              <li><a class="nsvc" href="#domashniy-uhod" data-svc-open="domashniy-uhod" data-drawer-close><span class="nsvc__ic" aria-hidden="true"><svg class="icon"><use href="#i-house"/></svg></span><span class="nsvc__txt"><span class="nsvc__t">Подбор домашнего ухода</span> <span class="nsvc__d">Рекомендации по&nbsp;ежедневному уходу</span></span></a></li>
+            </ul>
+            <a class="drawer__all" href="#uslugi" data-drawer-close>Все услуги<svg class="icon"><use href="#i-arrow-right"/></svg></a>
+          </div>
+        </div>
+      </div>
       <a href="#obo-mne" data-drawer-close>Обо мне<svg class="icon"><use href="#i-arrow-right"/></svg></a>
       <a href="#zapis" data-drawer-close>Как добраться<svg class="icon"><use href="#i-arrow-right"/></svg></a>
-      <a href="#faq" data-drawer-close>Вопросы<svg class="icon"><use href="#i-arrow-right"/></svg></a>
-      <a href="/stati/" data-drawer-close>Статьи<svg class="icon"><use href="#i-arrow-right"/></svg></a>
-      <a href="#kontakty" data-drawer-close>Контакты<svg class="icon"><use href="#i-arrow-right"/></svg></a>
+      <a href="/kosmetika/" data-drawer-close>Косметика<svg class="icon"><use href="#i-arrow-right"/></svg></a>
+      <a href="/raboty/" data-drawer-close>До и после<svg class="icon"><use href="#i-arrow-right"/></svg></a>
     </nav>
     <div class="drawer__foot">
       <a class="btn btn--light" href="https://t.me/alla_kosmetic" target="_blank" rel="noopener">Записаться в Telegram<span class="btn__ic" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"/></svg><svg class="icon"><use href="#i-arrow-up-right"/></svg></span></a>
@@ -323,6 +353,32 @@
     </div>
   </section>
 
+  <section class="section brand-sec" id="kosmetika" aria-labelledby="kos-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head__title">
+          <h2 class="h2" id="kos-title">Профессиональная <em>косметика</em></h2>
+          <p>Работаю на&nbsp;средствах Arkana, ONmacabim и&nbsp;GECKO — брендов из&nbsp;Польши, Израиля и&nbsp;Беларуси с&nbsp;собственными лабораториями.</p>
+        </div>
+        <div class="section-head__aside"><a class="link-arrow" href="/kosmetika/">О&nbsp;косметике<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+      </div>
+      <ul class="kos-grid reveal"><li><a class="kos-card" href="/kosmetika/#arkana"><span class="kos-card__media"><img src="/img/kosmetika/home-arkana-card-720.webp" srcset="/img/kosmetika/home-arkana-card-480.webp 480w, /img/kosmetika/home-arkana-card-720.webp 720w, /img/kosmetika/home-arkana-card-960.webp 960w" sizes="(max-width:640px) 84vw, (max-width:960px) 31vw, 400px" width="960" height="720" alt="Средства Arkana линии Advanced Therapy: EXO Power, Rederm Exfoliator, EXO + PRP Advanced Treat" loading="lazy" decoding="async"><span class="kos-card__country"><span class="flag" aria-hidden="true"><svg viewBox="0 0 36 36" preserveAspectRatio="xMidYMid slice"><rect width="36" height="18" fill="#fff"/><rect y="18" width="36" height="18" fill="#DC143C"/></svg></span>Польша</span></span><span class="kos-card__body"><h3 class="kos-card__name">Arkana</h3><span class="kos-card__go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span><span class="kos-card__desc">Польская нейрокосметика: более 200 средств для любого типа кожи, возраста и задачи.</span></span></a></li><li><a class="kos-card" href="/kosmetika/#onmacabim"><span class="kos-card__media"><img src="/img/kosmetika/home-onmacabim-card-720.webp" srcset="/img/kosmetika/home-onmacabim-card-480.webp 480w, /img/kosmetika/home-onmacabim-card-720.webp 720w, /img/kosmetika/home-onmacabim-card-960.webp 960w" sizes="(max-width:640px) 84vw, (max-width:960px) 31vw, 400px" width="960" height="720" alt="Средства ONmacabim: маски Oxygen и NR, альгинатная маска Powder Alginate, гоммаж St Cells" loading="lazy" decoding="async"><span class="kos-card__country"><span class="flag" aria-hidden="true"><svg viewBox="0 0 36 36" preserveAspectRatio="xMidYMid slice"><rect width="36" height="36" fill="#fff"/><rect y="6" width="36" height="3.6" fill="#0038B8"/><rect y="26.4" width="36" height="3.6" fill="#0038B8"/><path d="M18 11.6l5.5 9.6H12.5zM18 24.4l-5.5-9.6h11z" fill="none" stroke="#0038B8" stroke-width="1.5" stroke-linejoin="round"/></svg></span>Израиль</span></span><span class="kos-card__body"><h3 class="kos-card__name">ONmacabim</h3><span class="kos-card__go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span><span class="kos-card__desc">Израильская космецевтика на травах Иудейской пустыни с полным циклом производства.</span></span></a></li><li><a class="kos-card" href="/kosmetika/#gecko"><span class="kos-card__media"><img src="/img/kosmetika/home-gecko-card-720.webp" srcset="/img/kosmetika/home-gecko-card-480.webp 480w, /img/kosmetika/home-gecko-card-720.webp 720w, /img/kosmetika/home-gecko-card-960.webp 960w" sizes="(max-width:640px) 84vw, (max-width:960px) 31vw, 400px" width="960" height="720" alt="Сыворотки GECKO: Anti-Age Complex, Anti-Acne Complex, Polyglutamic Serum, Bakuchioil" loading="lazy" decoding="async"><span class="kos-card__country"><span class="flag" aria-hidden="true"><svg viewBox="0 0 36 36" preserveAspectRatio="xMidYMid slice"><rect width="36" height="24" fill="#C8313E"/><rect y="24" width="36" height="12" fill="#4AA657"/><rect width="8" height="36" fill="#fff"/><path d="M4 3l2.4 3L4 9 1.6 6zM4 11l2.4 3L4 17l-2.4-3zM4 19l2.4 3L4 25l-2.4-3zM4 27l2.4 3L4 33l-2.4-3z" fill="#C8313E"/></svg></span>Беларусь</span></span><span class="kos-card__body"><h3 class="kos-card__name">GECKO</h3><span class="kos-card__go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span><span class="kos-card__desc">Белорусская профессиональная косметика: гелевые пилинги, концентраты и ежедневный уход.</span></span></a></li></ul>
+    </div>
+  </section>
+
+  <section class="section works-sec works-sec--home" id="raboty" aria-labelledby="raboty-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head__title">
+          <h2 class="h2" id="raboty-title">Работы <em>до <span class="cap" aria-hidden="true"><img src="/img/stati/cap-raboty-240.webp" width="240" height="100" alt="" loading="lazy" decoding="async"></span> после</em></h2>
+          <p>Фото клиенток после процедур на&nbsp;косметике Arkana: что делала и&nbsp;на каких средствах.</p>
+        </div>
+        <div class="section-head__aside"><a class="link-arrow" href="/raboty/">Все работы<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+      </div>
+      <ul class="works-grid works-grid--home works-grid--row reveal"><li><article class="work" aria-labelledby="w-pokrasneniya"><div class="work__pair work__pair--lr"><span class="work__ph"><img src="/img/raboty/pokrasneniya-do-card-380.webp" srcset="/img/raboty/pokrasneniya-do-card-240.webp 240w, /img/raboty/pokrasneniya-do-card-380.webp 380w" sizes="(max-width:640px) 40vw, (max-width:960px) 22vw, 180px" width="380" height="760" alt="До: Покраснения: год работы с кожей" loading="lazy" decoding="async"><span class="work__tag" aria-hidden="true">До</span> </span><span class="work__ph"><img src="/img/raboty/pokrasneniya-posle-card-380.webp" srcset="/img/raboty/pokrasneniya-posle-card-240.webp 240w, /img/raboty/pokrasneniya-posle-card-380.webp 380w" sizes="(max-width:640px) 40vw, (max-width:960px) 22vw, 180px" width="380" height="760" alt="После: Покраснения: год работы с кожей" loading="lazy" decoding="async"><span class="work__tag" aria-hidden="true">После</span> <span class="work__more">3 фото</span></span></div><div class="work__body"><div class="work__meta"><span class="work__fact"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Курс за год</span> <span class="work__fact"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg>г.&nbsp;Минск</span></div><div class="work__head"><h3 class="work__title" id="w-pokrasneniya">Покраснения: год работы с кожей</h3><span class="work__arr" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></div><p class="work__desc">Мягкие пилинги, успокаивающие процедуры и новый домашний уход.</p></div><button class="work__open" type="button" data-svc="w-pokrasneniya" aria-label="Подробнее: Покраснения: год работы с кожей"></button></article></li><li><article class="work" aria-labelledby="w-tri-pilinga"><div class="work__pair work__pair--tb"><span class="work__ph"><img src="/img/raboty/tri-pilinga-do-card-720.webp" srcset="/img/raboty/tri-pilinga-do-card-400.webp 400w, /img/raboty/tri-pilinga-do-card-720.webp 720w" sizes="(max-width:640px) 80vw, (max-width:960px) 44vw, 360px" width="720" height="360" alt="До: Три пилинга при высыпаниях" loading="lazy" decoding="async"><span class="work__tag" aria-hidden="true">До</span> </span><span class="work__ph"><img src="/img/raboty/tri-pilinga-posle-card-720.webp" srcset="/img/raboty/tri-pilinga-posle-card-400.webp 400w, /img/raboty/tri-pilinga-posle-card-720.webp 720w" sizes="(max-width:640px) 80vw, (max-width:960px) 44vw, 360px" width="720" height="360" alt="После: Три пилинга при высыпаниях" loading="lazy" decoding="async"><span class="work__tag" aria-hidden="true">После</span></span></div><div class="work__body"><div class="work__meta"><span class="work__fact"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>1 процедура</span> <span class="work__fact"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg>г.&nbsp;Минск</span></div><div class="work__head"><h3 class="work__title" id="w-tri-pilinga">Три пилинга при высыпаниях</h3><span class="work__arr" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></div><p class="work__desc">Водородный, кавитационный и лактобионовый пилинги за одну процедуру.</p></div><button class="work__open" type="button" data-svc="w-tri-pilinga" aria-label="Подробнее: Три пилинга при высыпаниях"></button></article></li><li><article class="work" aria-labelledby="w-rovnyj-ton"><div class="work__pair work__pair--tb"><span class="work__ph"><img src="/img/raboty/rovnyj-ton-do-card-670.webp" srcset="/img/raboty/rovnyj-ton-do-card-400.webp 400w, /img/raboty/rovnyj-ton-do-card-670.webp 670w" sizes="(max-width:640px) 80vw, (max-width:960px) 44vw, 360px" width="670" height="335" alt="До: Ровный тон и пигментные пятна" loading="lazy" decoding="async"><span class="work__tag" aria-hidden="true">До</span> </span><span class="work__ph"><img src="/img/raboty/rovnyj-ton-posle-card-670.webp" srcset="/img/raboty/rovnyj-ton-posle-card-400.webp 400w, /img/raboty/rovnyj-ton-posle-card-670.webp 670w" sizes="(max-width:640px) 80vw, (max-width:960px) 44vw, 360px" width="670" height="335" alt="После: Ровный тон и пигментные пятна" loading="lazy" decoding="async"><span class="work__tag" aria-hidden="true">После</span> <span class="work__more">3 фото</span></span></div><div class="work__body"><div class="work__meta"><span class="work__fact"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>4 процедуры</span> <span class="work__fact"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg>г.&nbsp;Минск</span></div><div class="work__head"><h3 class="work__title" id="w-rovnyj-ton">Ровный тон и пигментные пятна</h3><span class="work__arr" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></div><p class="work__desc">Курс пилингов Neuro Skin Tone и домашний крем той же линии.</p></div><button class="work__open" type="button" data-svc="w-rovnyj-ton" aria-label="Подробнее: Ровный тон и пигментные пятна"></button></article></li></ul>
+    </div>
+  </section>
+
   <section class="section" id="zapis" aria-labelledby="steps-title">
     <div class="container steps-wrap">
       <div class="section-head section-head--stack reveal">
@@ -391,19 +447,6 @@
           <div class="qa__a" id="qa5" role="region" aria-labelledby="qa5-btn"><div><p>Напишите мне в <a href="https://t.me/alla_kosmetic" target="_blank" rel="noopener">Telegram @alla_kosmetic</a>, чтобы согласовать удобную дату и время.</p></div></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section stati-sec" id="stati" aria-labelledby="stati-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="section-head__title">
-          <h2 class="h2" id="stati-title">Полезное <em>о&nbsp;коже и&nbsp;уходе</em></h2>
-          <p>Статьи о&nbsp;процедурах и&nbsp;домашнем уходе: что работает, чего избегать и&nbsp;когда лучше прийти к&nbsp;косметологу.</p>
-        </div>
-        <div class="section-head__aside"><a class="link-arrow" href="/stati/">Все статьи<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
-      </div>
-      <ul class="post-grid reveal"><li><a class="post-card" href="/stati/aptechnaya-kosmetika-dlya-lica/"><span class="post-card__media"><img src="/img/stati/aptechnaya-kosmetika-dlya-lica-card-720.webp" srcset="/img/stati/aptechnaya-kosmetika-dlya-lica-card-480.webp 480w, /img/stati/aptechnaya-kosmetika-dlya-lica-card-720.webp 720w" sizes="(max-width:640px) calc(100vw - 40px), (max-width:960px) 45vw, 400px" width="720" height="480" alt="Семь аптечных средств для ухода за кожей лица: CeraVe, Bioderma и La Roche-Posay" loading="lazy" decoding="async"></span><span class="post-card__body"><span class="post-card__meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>8 мин чтения</span><h3 class="post-card__title">Топ-7 аптечных средств для ухода за кожей лица</h3><span class="post-card__desc">Аптечная косметика для лица: 7 средств CeraVe, Bioderma и La Roche-Posay для умывания, увлажнения и защиты от солнца. Кому подойдут и как собрать уход.</span> <span class="post-card__more">Читать статью<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></span></a></li><li><a class="post-card" href="/stati/zakrytye-komedony/"><span class="post-card__media"><img src="/img/stati/zakrytye-komedony-card-720.webp" srcset="/img/stati/zakrytye-komedony-card-480.webp 480w, /img/stati/zakrytye-komedony-card-720.webp 720w" sizes="(max-width:640px) calc(100vw - 40px), (max-width:960px) 45vw, 400px" width="720" height="480" alt="Девушка внимательно рассматривает кожу лица" loading="lazy" decoding="async"></span><span class="post-card__body"><span class="post-card__meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>7 мин чтения</span><h3 class="post-card__title">Закрытые комедоны: откуда берутся и как от них избавиться</h3><span class="post-card__desc">Что такое закрытые комедоны, чем они отличаются от чёрных точек и прыщей, почему появляются и что помогает: домашний уход, чистка лица и пилинги.</span> <span class="post-card__more">Читать статью<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></span></a></li><li><a class="post-card" href="/stati/oteki-na-lice/"><span class="post-card__media"><img src="/img/stati/oteki-na-lice-card-720.webp" srcset="/img/stati/oteki-na-lice-card-480.webp 480w, /img/stati/oteki-na-lice-card-720.webp 720w" sizes="(max-width:640px) calc(100vw - 40px), (max-width:960px) 45vw, 400px" width="720" height="480" alt="Роллер и скребок гуаша для массажа лица" loading="lazy" decoding="async"></span><span class="post-card__body"><span class="post-card__meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>6 мин чтения</span><h3 class="post-card__title">Отёки на лице по утрам: почему появляются и как помогает массаж</h3><span class="post-card__desc">Почему лицо отекает по утрам, какие привычки усиливают отёки, как уменьшить отёчность дома и чем полезен массаж лица у косметолога.</span> <span class="post-card__more">Читать статью<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></span></a></li></ul>
     </div>
   </section>
 
@@ -565,9 +608,51 @@
         <div class="svc__foot"><a class="btn btn--dark" href="https://t.me/alla_kosmetic" target="_blank" rel="noopener">Записаться<span class="btn__ic" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"/></svg><svg class="icon"><use href="#i-arrow-up-right"/></svg></span></a></div>
       </div>
     </article>
+    <article class="svc svc--work" data-svc-panel="w-pokrasneniya" hidden style="--pa:0.9942">
+      <div class="svc__media svc__media--lr" data-pairs="[{&quot;d&quot;:[&quot;/img/raboty/pokrasneniya-1-do-509.webp&quot;,&quot;/img/raboty/pokrasneniya-1-do-509.webp 509w&quot;],&quot;p&quot;:[&quot;/img/raboty/pokrasneniya-1-posle-509.webp&quot;,&quot;/img/raboty/pokrasneniya-1-posle-509.webp 509w&quot;]},{&quot;d&quot;:[&quot;/img/raboty/pokrasneniya-2-do-290.webp&quot;,&quot;/img/raboty/pokrasneniya-2-do-290.webp 290w&quot;],&quot;p&quot;:[&quot;/img/raboty/pokrasneniya-2-posle-290.webp&quot;,&quot;/img/raboty/pokrasneniya-2-posle-290.webp 290w&quot;]},{&quot;d&quot;:[&quot;/img/raboty/pokrasneniya-3-do-509.webp&quot;,&quot;/img/raboty/pokrasneniya-3-do-509.webp 509w&quot;],&quot;p&quot;:[&quot;/img/raboty/pokrasneniya-3-posle-509.webp&quot;,&quot;/img/raboty/pokrasneniya-3-posle-509.webp 509w&quot;]}]"><img src="/img/raboty/pokrasneniya-1-do-509.webp" srcset="/img/raboty/pokrasneniya-1-do-509.webp 509w" sizes="(max-width:640px) 50vw, 340px" width="509" height="1024" alt="До: Покраснения: год работы с кожей" loading="lazy" decoding="async"><img src="/img/raboty/pokrasneniya-1-posle-509.webp" srcset="/img/raboty/pokrasneniya-1-posle-509.webp 509w" sizes="(max-width:640px) 50vw, 340px" width="509" height="1024" alt="После: Покраснения: год работы с кожей" loading="lazy" decoding="async"><div class="svc__pairs"><button class="svc__pbtn" type="button" data-pair="-1" aria-label="Предыдущие фото"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><span class="svc__pnum" aria-live="polite">1 / 3</span><button class="svc__pbtn" type="button" data-pair="1" aria-label="Следующие фото"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div></div>
+      <div class="svc__body">
+        <div class="svc__scroll">
+          <h2 class="svc__title" id="w-pokrasneniya-t">Покраснения: год работы с кожей</h2>
+          <ul class="svc__facts"><li class="svc__chip"><span class="flag" aria-hidden="true"><svg viewBox="0 0 36 36" preserveAspectRatio="xMidYMid slice"><rect width="36" height="18" fill="#fff"/><rect y="18" width="36" height="18" fill="#DC143C"/></svg></span>Arkana</li><li class="svc__chip"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Курс за год</li></ul>
+          <p class="svc__lead">Сначала&nbsp;— курс мягких пилингов и успокаивающих процедур, затем линия <span class="nobr">A-QS</span> Hacker. Дома&nbsp;— новый уход на профессиональной косметике.</p>
+          <h3 class="svc__h">Средства</h3>
+          <ul class="svc__tools"><li>Lactobionic Therapy</li><li>Neuro Sensi</li><li>A-QS Hacker</li></ul>
+          <p class="svc__note">Результат у&nbsp;каждого свой: он зависит от&nbsp;кожи, количества процедур и&nbsp;домашнего ухода.</p>
+        </div>
+        <div class="svc__foot"><a class="btn btn--dark" href="https://t.me/alla_kosmetic" target="_blank" rel="noopener">Записаться<span class="btn__ic" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"/></svg><svg class="icon"><use href="#i-arrow-up-right"/></svg></span></a></div>
+      </div>
+    </article>
+    <article class="svc svc--work" data-svc-panel="w-tri-pilinga" hidden style="--pa:0.657">
+      <div class="svc__media svc__media--tb"><img src="/img/raboty/tri-pilinga-1-do-837.webp" srcset="/img/raboty/tri-pilinga-1-do-640.webp 640w, /img/raboty/tri-pilinga-1-do-837.webp 837w" sizes="(max-width:640px) 100vw, 640px" width="837" height="637" alt="До: Три пилинга при высыпаниях" loading="lazy" decoding="async"><img src="/img/raboty/tri-pilinga-1-posle-837.webp" srcset="/img/raboty/tri-pilinga-1-posle-640.webp 640w, /img/raboty/tri-pilinga-1-posle-837.webp 837w" sizes="(max-width:640px) 100vw, 640px" width="837" height="637" alt="После: Три пилинга при высыпаниях" loading="lazy" decoding="async"></div>
+      <div class="svc__body">
+        <div class="svc__scroll">
+          <h2 class="svc__title" id="w-tri-pilinga-t">Три пилинга при высыпаниях</h2>
+          <ul class="svc__facts"><li class="svc__chip"><span class="flag" aria-hidden="true"><svg viewBox="0 0 36 36" preserveAspectRatio="xMidYMid slice"><rect width="36" height="18" fill="#fff"/><rect y="18" width="36" height="18" fill="#DC143C"/></svg></span>Arkana</li><li class="svc__chip"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>1 процедура</li></ul>
+          <p class="svc__lead">В одной процедуре&nbsp;— водородный, кавитационный и мягкий лактобионовый пилинги. Дома две недели&nbsp;— пенка, тоник и крем с азелаиновой кислотой.</p>
+          <h3 class="svc__h">Средства</h3>
+          <ul class="svc__tools"><li>H+ Active</li><li>A-QS Hacker</li><li>Lactobionic</li><li>Azac</li></ul>
+          <p class="svc__note">Результат у&nbsp;каждого свой: он зависит от&nbsp;кожи, количества процедур и&nbsp;домашнего ухода.</p>
+        </div>
+        <div class="svc__foot"><a class="btn btn--dark" href="https://t.me/alla_kosmetic" target="_blank" rel="noopener">Записаться<span class="btn__ic" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"/></svg><svg class="icon"><use href="#i-arrow-up-right"/></svg></span></a></div>
+      </div>
+    </article>
+    <article class="svc svc--work" data-svc-panel="w-rovnyj-ton" hidden style="--pa:0.5593">
+      <div class="svc__media svc__media--tb" data-pairs="[{&quot;d&quot;:[&quot;/img/raboty/rovnyj-ton-1-do-670.webp&quot;,&quot;/img/raboty/rovnyj-ton-1-do-640.webp 640w, /img/raboty/rovnyj-ton-1-do-670.webp 670w&quot;],&quot;p&quot;:[&quot;/img/raboty/rovnyj-ton-1-posle-670.webp&quot;,&quot;/img/raboty/rovnyj-ton-1-posle-640.webp 640w, /img/raboty/rovnyj-ton-1-posle-670.webp 670w&quot;]},{&quot;d&quot;:[&quot;/img/raboty/rovnyj-ton-2-do-670.webp&quot;,&quot;/img/raboty/rovnyj-ton-2-do-640.webp 640w, /img/raboty/rovnyj-ton-2-do-670.webp 670w&quot;],&quot;p&quot;:[&quot;/img/raboty/rovnyj-ton-2-posle-670.webp&quot;,&quot;/img/raboty/rovnyj-ton-2-posle-640.webp 640w, /img/raboty/rovnyj-ton-2-posle-670.webp 670w&quot;]},{&quot;d&quot;:[&quot;/img/raboty/rovnyj-ton-3-do-670.webp&quot;,&quot;/img/raboty/rovnyj-ton-3-do-640.webp 640w, /img/raboty/rovnyj-ton-3-do-670.webp 670w&quot;],&quot;p&quot;:[&quot;/img/raboty/rovnyj-ton-3-posle-670.webp&quot;,&quot;/img/raboty/rovnyj-ton-3-posle-640.webp 640w, /img/raboty/rovnyj-ton-3-posle-670.webp 670w&quot;]}]"><img src="/img/raboty/rovnyj-ton-1-do-670.webp" srcset="/img/raboty/rovnyj-ton-1-do-640.webp 640w, /img/raboty/rovnyj-ton-1-do-670.webp 670w" sizes="(max-width:640px) 100vw, 640px" width="670" height="599" alt="До: Ровный тон и пигментные пятна" loading="lazy" decoding="async"><img src="/img/raboty/rovnyj-ton-1-posle-670.webp" srcset="/img/raboty/rovnyj-ton-1-posle-640.webp 640w, /img/raboty/rovnyj-ton-1-posle-670.webp 670w" sizes="(max-width:640px) 100vw, 640px" width="670" height="599" alt="После: Ровный тон и пигментные пятна" loading="lazy" decoding="async"><div class="svc__pairs"><button class="svc__pbtn" type="button" data-pair="-1" aria-label="Предыдущие фото"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><span class="svc__pnum" aria-live="polite">1 / 3</span><button class="svc__pbtn" type="button" data-pair="1" aria-label="Следующие фото"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div></div>
+      <div class="svc__body">
+        <div class="svc__scroll">
+          <h2 class="svc__title" id="w-rovnyj-ton-t">Ровный тон и пигментные пятна</h2>
+          <ul class="svc__facts"><li class="svc__chip"><span class="flag" aria-hidden="true"><svg viewBox="0 0 36 36" preserveAspectRatio="xMidYMid slice"><rect width="36" height="18" fill="#fff"/><rect y="18" width="36" height="18" fill="#DC143C"/></svg></span>Arkana</li><li class="svc__chip"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>4 процедуры</li></ul>
+          <p class="svc__lead">Курс пилингов для неровного тона и пигментных пятен. Между процедурами&nbsp;— крем той же линии дома и SPF 50+ каждый день.</p>
+          <h3 class="svc__h">Средства</h3>
+          <ul class="svc__tools"><li>Neuro Skin Tone: пилинг и крем</li></ul>
+          <p class="svc__note">Результат у&nbsp;каждого свой: он зависит от&nbsp;кожи, количества процедур и&nbsp;домашнего ухода.</p>
+        </div>
+        <div class="svc__foot"><a class="btn btn--dark" href="https://t.me/alla_kosmetic" target="_blank" rel="noopener">Записаться<span class="btn__ic" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"/></svg><svg class="icon"><use href="#i-arrow-up-right"/></svg></span></a></div>
+      </div>
+    </article>
   </div>
 </dialog>
 
-<script src="js/main.js?v=134" defer></script>
+<script src="js/main.js?v=148" defer></script>
 </body>
 </html>

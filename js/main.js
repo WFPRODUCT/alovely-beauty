@@ -9,6 +9,7 @@
   var header = document.getElementById('header');
   var lastY = window.scrollY;
   var drawerOpen = false;
+  var navOpen = false;
 
   /* Scroll-linked effects */
   var heroMedia = document.querySelector('.hero__media');
@@ -18,7 +19,7 @@
   function onScroll() {
     var y = window.scrollY;
     header.classList.toggle('is-scrolled', y > 24);
-    if (!drawerOpen) {
+    if (!drawerOpen && !navOpen) {
       if (y > lastY + 4 && y > 480) header.classList.add('is-hidden');
       else if (y < lastY - 4 || y < 480) header.classList.remove('is-hidden');
     }
@@ -79,6 +80,57 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && drawerOpen) closeDrawer();
   });
+
+  /* phone menu: «Услуги» unfolds the list of procedures */
+  var dmBtn = drawer.querySelector('.drawer__dd-btn');
+  if (dmBtn) {
+    var dmBody = document.getElementById(dmBtn.getAttribute('aria-controls'));
+    dmBtn.addEventListener('click', function () {
+      var on = dmBtn.getAttribute('aria-expanded') !== 'true';
+      dmBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      dmBtn.parentNode.classList.toggle('is-open', on);
+      dmBody.inert = !on;
+    });
+  }
+
+  /* «Услуги» in the header: the panel opens on hover (a short pause before closing forgives a crooked mouse path),
+     on keyboard focus and on the first tap on a touch screen (the second tap goes to the services).
+     Esc, a click outside, or a choice closes it */
+  var dd = document.querySelector('[data-nav-dd]');
+  if (dd) {
+    var ddBtn = dd.querySelector('.nav-dd__btn');
+    var ddT = null, ddHold = false, ddWas = false, ddPt = 'mouse';
+    var setDd = function (on) {
+      clearTimeout(ddT);
+      if (navOpen === on) return;
+      navOpen = on;
+      dd.classList.toggle('is-open', on);
+      ddBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (on) header.classList.remove('is-hidden');
+    };
+    dd.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(ddT); ddT = setTimeout(function () { setDd(true); }, 60);
+    });
+    dd.addEventListener('pointerleave', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(ddT); ddT = setTimeout(function () { setDd(false); }, 240);
+    });
+    dd.addEventListener('pointerdown', function (e) { ddPt = e.pointerType; ddWas = navOpen; });
+    dd.addEventListener('focusin', function () { if (ddHold) { ddHold = false; return; } setDd(true); });
+    dd.addEventListener('focusout', function (e) { if (!dd.contains(e.relatedTarget)) setDd(false); });
+    ddBtn.addEventListener('click', function (e) {
+      if (e.detail && ddPt !== 'mouse' && !ddWas) { e.preventDefault(); setDd(true); ddWas = true; return; }
+      setDd(false);
+    });
+    dd.addEventListener('click', function (e) { if (e.target.closest('.nsvc')) setDd(false); });
+    document.addEventListener('pointerdown', function (e) { if (navOpen && !dd.contains(e.target)) setDd(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !navOpen) return;
+      setDd(false);
+      if (dd.contains(document.activeElement) && document.activeElement !== ddBtn) { ddHold = true; ddBtn.focus(); }
+    });
+  }
 
   var startX = 0, startY = 0, dx = 0, dragging = false;
   panel.addEventListener('touchstart', function (e) {
@@ -287,6 +339,8 @@
     document.addEventListener('click', function (e) {
       var t = e.target.closest && e.target.closest('[data-svc-open]');
       if (!t || !t.getAttribute('data-svc-open')) return;
+      /* a procedure from the menu on a page without its window goes to the home page instead */
+      if (!modal.querySelector('[data-svc-panel="' + t.getAttribute('data-svc-open') + '"]')) return;
       e.preventDefault();
       openSvc(t.getAttribute('data-svc-open'));
     });
@@ -509,6 +563,66 @@
   };
   if (videos.length) startVideos();
 
+  /* Cosmetics cards on phones: an endless swipe row (copies of the cards on both sides, swapped
+     for the real ones once the row stops) that also moves on by itself; a touch pauses it */
+  var kosRow = document.querySelector('.kos-grid');
+  if (kosRow && kosRow.children.length > 1) {
+    var kosMq = window.matchMedia('(max-width: 640px)');
+    var kosReal = Array.prototype.slice.call(kosRow.children);
+    var kosCopy = function (li) {
+      var c = li.cloneNode(true);
+      c.classList.add('kos-clone');
+      c.setAttribute('aria-hidden', 'true');
+      c.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
+      c.querySelectorAll('h3').forEach(function (h) { var t = document.createElement('span'); t.className = h.className; t.textContent = h.textContent; h.parentNode.replaceChild(t, h); });
+      return c;
+    };
+    var kosFirst = kosReal[0];
+    kosReal.forEach(function (li) { kosRow.insertBefore(kosCopy(li), kosFirst); });
+    kosReal.forEach(function (li) { kosRow.appendChild(kosCopy(li)); });
+    var kosTail = kosReal[kosReal.length - 1].nextElementSibling;
+    var kosOn = function () { return kosMq.matches && kosRow.scrollWidth - kosRow.clientWidth > 4; };
+    var kosAt = function (el) {
+      var pad = parseFloat(getComputedStyle(kosRow).scrollPaddingLeft) || 0;
+      return el.getBoundingClientRect().left - kosRow.getBoundingClientRect().left + kosRow.scrollLeft - pad;
+    };
+    var kosHome = function () { if (kosOn()) kosRow.scrollLeft = kosAt(kosFirst); };
+    var kosTouch = false, kosSettle = 0;
+    var kosFix = function () {
+      if (kosTouch || !kosOn()) return;
+      var x = kosRow.scrollLeft, a = kosAt(kosFirst), w = kosAt(kosTail) - a;
+      if (x >= a + w - 2) kosRow.scrollLeft = x - w;
+      else if (x <= a - 2) kosRow.scrollLeft = x + w;
+    };
+    kosRow.addEventListener('scroll', function () { clearTimeout(kosSettle); kosSettle = setTimeout(kosFix, 160); }, { passive: true });
+    kosRow.addEventListener('touchstart', function () { kosTouch = true; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (t) {
+      kosRow.addEventListener(t, function () { kosTouch = false; clearTimeout(kosSettle); kosSettle = setTimeout(kosFix, 160); }, { passive: true });
+    });
+    var kosW = window.innerWidth;
+    window.addEventListener('resize', function () { if (window.innerWidth !== kosW) { kosW = window.innerWidth; kosHome(); } });
+    if (kosMq.addEventListener) kosMq.addEventListener('change', kosHome);
+    kosHome();
+
+    if (!reduce && 'IntersectionObserver' in window) {
+      var kosTimer = 0, kosHold = 0;
+      var kosNext = function () {
+        if (document.hidden || kosTouch || Date.now() < kosHold || !kosOn()) return;
+        var x = kosRow.scrollLeft, cards = kosRow.children;
+        for (var i = 0; i < cards.length; i++) {
+          var d = kosAt(cards[i]) - x;
+          if (d > 4) { kosRow.scrollBy({ left: d, behavior: 'smooth' }); return; }
+        }
+      };
+      var kosPause = function () { kosHold = Date.now() + 8000; };
+      ['pointerdown', 'touchstart', 'wheel', 'focusin'].forEach(function (t) { kosRow.addEventListener(t, kosPause, { passive: true }); });
+      new IntersectionObserver(function (en) {
+        clearInterval(kosTimer);
+        if (en[0].isIntersecting) kosTimer = setInterval(kosNext, 3800);
+      }, { threshold: 0.6 }).observe(kosRow);
+    }
+  }
+
   /* Reveal on scroll */
   var items = document.querySelectorAll('.reveal, .footer__mark');
   if (reduce || !('IntersectionObserver' in window)) {
@@ -521,4 +635,63 @@
     });
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0.06 });
   items.forEach(function (el) { io.observe(el); });
+
+  /* Work windows: a work with several photos switches them by the arrows on the photo,
+     by a swipe on the photo (phones) or by the arrow keys. The new pair is loaded first,
+     the old one fades out, the new one fades in: no jump, no half-loaded picture */
+  document.querySelectorAll('.svc--work .svc__media[data-pairs]').forEach(function (m) {
+    var pairs = JSON.parse(m.getAttribute('data-pairs')), at = 0, token = 0;
+    var imgs = m.querySelectorAll('img'), num = m.querySelector('.svc__pnum');
+    var art = m.closest('.svc');
+    var fetchPair = function (p) {
+      return [p.d, p.p].map(function (src, k) {
+        var im = new Image();
+        im.sizes = imgs[k].getAttribute('sizes');
+        im.srcset = src[1];
+        im.src = src[0];
+        return im.decode ? im.decode().catch(function () {}) : Promise.resolve();
+      });
+    };
+    var go = function (dir) {
+      var my = ++token;
+      at = (at + dir + pairs.length) % pairs.length;
+      var p = pairs[at];
+      num.textContent = (at + 1) + ' / ' + pairs.length;
+      m.classList.add('is-switching');
+      var wait = [new Promise(function (r) { setTimeout(r, reduce ? 0 : 200); })].concat(fetchPair(p));
+      var slow = new Promise(function (r) { setTimeout(r, 5000); });
+      Promise.race([Promise.all(wait), slow]).then(function () {
+        if (my !== token) return;
+        [p.d, p.p].forEach(function (src, k) { imgs[k].srcset = src[1]; imgs[k].src = src[0]; });
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { if (my === token) m.classList.remove('is-switching'); });
+        });
+        fetchPair(pairs[(at + 1) % pairs.length]);
+      });
+    };
+    m.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pair]');
+      if (b) go(+b.getAttribute('data-pair'));
+    });
+    var tx = 0, ty = 0, tOn = false;
+    m.addEventListener('touchstart', function (e) {
+      tOn = e.touches.length === 1 && !e.target.closest('[data-pair]');
+      if (tOn) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }
+    }, { passive: true });
+    m.addEventListener('touchend', function (e) {
+      if (!tOn) return;
+      tOn = false;
+      var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (art.hidden || !art.closest('dialog[open]')) return;
+      if (e.key === 'ArrowRight') go(1);
+      else if (e.key === 'ArrowLeft') go(-1);
+    });
+    /* the second pair is fetched as soon as the window shows this work */
+    new MutationObserver(function () {
+      if (!art.hidden) fetchPair(pairs[(at + 1) % pairs.length]);
+    }).observe(art, { attributes: true, attributeFilter: ['hidden'] });
+  });
 })();

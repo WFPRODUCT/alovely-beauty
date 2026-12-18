@@ -44,7 +44,7 @@
 
   --container:1280px;
   --gutter:clamp(20px,4.5vw,64px);
-  --section:clamp(84px,9.5vw,140px);
+  --section:clamp(64px,7vw,104px);
   --r-sm:12px;
   --r-md:20px;
   --r-lg:28px;
@@ -112,6 +112,9 @@ h1,h2,h3,p{margin:0}
 
 .link-arrow{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:13px;font-weight:600;white-space:nowrap;color:var(--ink);background:linear-gradient(currentColor,currentColor) 0 calc(100% - 11px)/0 1px no-repeat;transition:background-size .6s var(--ease-out)}
 @media (hover:hover){.link-arrow:hover{background-size:100% 1px}}
+/* in the heads of the main blocks («Все работы ↗», «Все статьи ↗»…) the link is a soft grey button with rounded corners, like .btn */
+.section-head__aside .link-arrow,.related__head .link-arrow{padding:0 18px;border-radius:var(--r-sm);background:var(--paper);transition:background-color .4s var(--ease)}
+@media (hover:hover){.section-head__aside .link-arrow:hover,.related__head .link-arrow:hover{background:#EAEAE7}}
 .link-arrow .icon{width:15px;height:15px;transition:transform .6s var(--ease-out)}
 @media (hover:hover){.link-arrow:hover .icon{transform:rotate(45deg)}}
 
@@ -125,11 +128,45 @@ h1,h2,h3,p{margin:0}
   border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 40px -16px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.1)}
 .logo{display:inline-flex;line-height:1}
 .logo__word{font-size:13px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;margin-right:-.3em}
-.nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2px}
-.nav a{position:relative;padding:10px 14px;white-space:nowrap;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.74);transition:color .4s var(--ease)}
-.nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease-out)}
-@media (hover:hover){.nav a:hover{color:#fff}}
-@media (hover:hover){.nav a:hover::after{transform:scaleX(1);transform-origin:left}}
+.nav{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2px}
+.nav>a,.nav-dd__btn{position:relative;padding:10px 14px;white-space:nowrap;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.74);transition:color .4s var(--ease)}
+.nav>a::after,.nav-dd__btn::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease-out)}
+@media (hover:hover){.nav>a:hover,.nav-dd__btn:hover{color:#fff}}
+@media (hover:hover){.nav>a:hover::after,.nav-dd__btn:hover::after{transform:scaleX(1);transform-origin:left}}
+
+/* «Услуги» in the header: a dark glass panel with the six procedures under the bar (desktop).
+   It opens on hover, on keyboard focus and on a first tap; each line opens the procedure window */
+.nav-dd{align-self:stretch;display:flex;align-items:center}
+.nav-dd__btn{display:flex;align-items:center;gap:6px}
+.nav-dd__btn::after{right:30px}
+.nav-dd__btn .icon{width:12px;height:12px;margin-right:-2px;stroke-width:1.75;transition:transform .5s var(--ease-out)}
+.nav-dd.is-open .nav-dd__btn{color:#fff}
+.nav-dd.is-open .nav-dd__btn .icon{transform:rotate(180deg)}
+.nav-dd__wrap{position:absolute;top:100%;left:50%;width:min(840px,calc(100vw - 2*var(--gutter)));padding-top:10px;transform:translateX(-50%);visibility:hidden;opacity:0;transition:opacity .3s var(--ease),visibility 0s linear .3s}
+.nav-dd.is-open .nav-dd__wrap{visibility:visible;opacity:1;transition:opacity .35s var(--ease),visibility 0s}
+.nav-dd__list{margin:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:8px;border-radius:20px;color:#fff;
+  background:linear-gradient(160deg,rgba(38,38,41,.97),rgba(25,25,27,.97));border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 30px 60px -24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);transform:translateY(-6px);transition:transform .5s var(--ease-out)}
+.nav-dd.is-open .nav-dd__list{transform:none}
+.nav-dd__list>li{opacity:0;transform:translateY(4px);transition:opacity .3s var(--ease),transform .5s var(--ease-out)}
+.nav-dd.is-open .nav-dd__list>li{opacity:1;transform:none;transition:opacity .45s var(--ease),transform .6s var(--ease-out)}
+.nav-dd.is-open .nav-dd__list>li:nth-child(3),.nav-dd.is-open .nav-dd__list>li:nth-child(4){transition-delay:.04s}
+.nav-dd.is-open .nav-dd__list>li:nth-child(5),.nav-dd.is-open .nav-dd__list>li:nth-child(6){transition-delay:.08s}
+/* one procedure line: icon, name with a short line, photo on the right (also used in the phone menu) */
+.nsvc{display:grid;grid-template-columns:36px minmax(0,1fr) 84px;align-items:center;gap:14px;padding:8px 8px 8px 12px;border-radius:14px;color:#fff;transition:background-color .35s var(--ease)}
+.nsvc:focus-visible{outline:1.5px solid #CDB792;outline-offset:-1.5px}
+.nsvc__ic{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.07);color:#CDB792;transition:background-color .35s var(--ease)}
+.nsvc__ic .icon{width:17px;height:17px;stroke-width:1.4}
+.nsvc__txt{min-width:0}
+.nsvc__t{display:block;font-size:14.5px;font-weight:500;line-height:1.25;letter-spacing:-.01em}
+.nsvc__d{display:block;margin-top:3px;font-size:12.5px;line-height:1.35;color:rgba(255,255,255,.56)}
+.nsvc__ph{overflow:hidden;width:84px;height:63px;border-radius:10px;background:rgba(255,255,255,.06)}
+.nsvc__ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out)}
+@media (hover:hover){
+  .nsvc:hover{background:rgba(255,255,255,.06)}
+  .nsvc:hover .nsvc__ic{background:rgba(255,255,255,.1)}
+  .nsvc:hover .nsvc__ph img{transform:scale(1.06)}
+}
 .header__actions{display:flex;align-items:center;gap:6px}
 .icon-btn{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:10px;transition:background-color .3s var(--ease)}
 @media (hover:hover){.header .icon-btn:hover{background:rgba(255,255,255,.1)}}
@@ -143,15 +180,34 @@ h1,h2,h3,p{margin:0}
 .drawer.is-open .drawer__overlay{opacity:1}
 .drawer.is-open .drawer__panel{transform:none}
 .drawer__top{display:flex;align-items:center;justify-content:space-between;height:48px;margin-bottom:32px}
-.drawer__nav{display:flex;flex-direction:column}
-.drawer__nav a{display:flex;align-items:center;justify-content:space-between;min-height:58px;font-size:20px;font-weight:400;letter-spacing:-.02em;border-bottom:1px solid var(--line);opacity:0;transform:translateX(24px);transition:opacity .5s var(--ease-out),transform .6s var(--ease-out)}
-.drawer.is-open .drawer__nav a{opacity:1;transform:none}
-.drawer.is-open .drawer__nav a:nth-child(2){transition-delay:.05s}
-.drawer.is-open .drawer__nav a:nth-child(3){transition-delay:.1s}
-.drawer.is-open .drawer__nav a:nth-child(4){transition-delay:.15s}
-.drawer.is-open .drawer__nav a:nth-child(5){transition-delay:.2s}
-.drawer.is-open .drawer__nav a:nth-child(6){transition-delay:.25s}
-.drawer__nav a .icon{color:var(--ink-3)}
+.drawer__nav{display:flex;flex-direction:column;flex:0 1 auto;min-height:0;margin:0 -8px;padding:0 8px}
+.drawer__nav:has(.drawer__dd.is-open){overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:24px;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent)}
+.drawer__nav::-webkit-scrollbar{display:none}
+.drawer__nav>*{flex:none;opacity:0;transform:translateX(24px);transition:opacity .5s var(--ease-out),transform .6s var(--ease-out)}
+.drawer__nav>a,.drawer__dd-btn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:58px;font-size:20px;font-weight:400;letter-spacing:-.02em;text-align:left}
+.drawer__nav>a,.drawer__dd{border-bottom:1px solid var(--line)}
+.drawer.is-open .drawer__nav>*{opacity:1;transform:none}
+.drawer.is-open .drawer__nav>:nth-child(2){transition-delay:.05s}
+.drawer.is-open .drawer__nav>:nth-child(3){transition-delay:.1s}
+.drawer.is-open .drawer__nav>:nth-child(4){transition-delay:.15s}
+.drawer.is-open .drawer__nav>:nth-child(5){transition-delay:.2s}
+.drawer.is-open .drawer__nav>:nth-child(6){transition-delay:.25s}
+.drawer__nav>a .icon,.drawer__dd-btn .icon{color:var(--ink-3)}
+.drawer__dd-btn .icon{transition:transform .5s var(--ease-out)}
+.drawer__dd.is-open .drawer__dd-btn .icon{transform:rotate(180deg)}
+.drawer__dd-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease-out)}
+.drawer__dd.is-open .drawer__dd-body{grid-template-rows:1fr}
+.drawer__dd-in{min-height:0;overflow:hidden}
+.drawer__svc{display:flex;flex-direction:column;gap:2px;margin:0 -8px;padding:0 0 6px;list-style:none}
+.drawer__svc .nsvc{grid-template-columns:32px minmax(0,1fr);gap:12px;padding:8px}
+.drawer__svc .nsvc__ic{width:32px;height:32px;border-radius:9px}
+.drawer__svc .nsvc__ic .icon{width:16px;height:16px}
+.drawer__svc .nsvc__t{font-size:14.5px}
+.drawer__svc .nsvc__d{margin-top:2px;font-size:12.5px}
+.drawer__svc .nsvc:active{background:rgba(255,255,255,.06)}
+.drawer__all{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;margin-bottom:14px;border-radius:12px;background:rgba(255,255,255,.07);font-size:14px;font-weight:500;transition:background-color .35s var(--ease)}
+.drawer__all .icon{width:15px;height:15px}
+@media (hover:hover){.drawer__all:hover{background:rgba(255,255,255,.12)}}
 .drawer__foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
 .drawer__foot .btn{width:100%}
 
@@ -385,6 +441,20 @@ html.is-locked,html.is-drawer{scrollbar-width:none}html.is-locked::-webkit-scrol
 .ab__sign::before{content:"";flex:none;width:28px;height:1px;background:#CDB792}
 .js .ab .reveal:nth-child(2){transition-delay:.1s}
 .js .ab .reveal:nth-child(3){transition-delay:.2s}
+/* computer: a lower «Давайте познакомимся»: smaller icons and texts, the quote in two lines */
+@media (min-width:961px){
+  .ab__photo{min-height:460px}
+  .ab-item{padding:20px 22px}
+  .ab-item__ic{width:38px;height:38px;margin-bottom:14px}
+  .ab-item__ic .icon{width:17px;height:17px}
+  .ab-item h3{font-size:16px}
+  .ab-item p{margin-top:4px;font-size:13.5px}
+  .ab__word{padding:26px 28px}
+  .ab__mark{width:22px;height:22px;margin-bottom:12px}
+  .ab__quote p{font-size:clamp(18px,1.55vw,21px);max-width:44ch}
+  .ab__note{margin-top:10px;font-size:14px;max-width:60ch}
+  .ab__foot{padding-top:20px}
+}
 .sq-icon{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:var(--r-sm);border:1px solid var(--line);color:var(--ink)}
 .sq-icon .icon{width:17px;height:17px;stroke-width:1.1}
 
@@ -559,7 +629,8 @@ html.is-locked,html.is-drawer{scrollbar-width:none}html.is-locked::-webkit-scrol
 @media (max-width:1200px){
 }
 @media (max-width:1100px){
-  .nav a{padding:10px 8px;letter-spacing:.1em}
+  .nav>a,.nav-dd__btn{padding:10px 8px;letter-spacing:.1em}
+  .nav-dd__btn::after{left:8px;right:24px}
   .footer__col--nav{grid-column:7/10}
   .footer__col--contact{grid-column:10/13}
 }
@@ -801,6 +872,7 @@ html.is-locked,html.is-drawer{scrollbar-width:none}html.is-locked::-webkit-scrol
 
 @media (prefers-reduced-motion:reduce){
   .svc.is-swap{animation:none}
+  .nav-dd__list,.nav-dd__list>li,.nav-dd__btn .icon,.nsvc__ph img,.drawer__dd-btn .icon,.drawer__dd-body{transform:none!important;transition-duration:.01s!important}
   .tick{-webkit-mask-image:none;mask-image:none}
   .tick__track{width:auto;animation:none}
   .tick__row{flex-wrap:wrap;justify-content:center;gap:6px;padding:0 18px}
@@ -837,9 +909,49 @@ html.is-locked,html.is-drawer{scrollbar-width:none}html.is-locked::-webkit-scrol
 .post-card__more .icon{width:15px;height:15px;transition:transform .7s var(--ease-out)}
 @media (hover:hover){.post-card:hover .post-card__more .icon{transform:rotate(45deg)}}
 .stati-sec .section-head__aside .link-arrow{min-height:44px}
+/* cosmetics block: three product-style cards: photo with a country chip in the corner, title and text below; no shadows on icons */
+.kos-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.kos-grid>li{display:flex;min-width:0}
+.kos-grid>li.kos-clone{display:none}
+.kos-card{display:flex;flex-direction:column;width:100%;padding:8px;border-radius:var(--r-md);background:#fff;border:1px solid var(--line);transition:border-color .5s var(--ease)}
+@media (hover:hover){.kos-card:hover{border-color:var(--ink-4)}}
+.kos-card__media{position:relative;display:block;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--paper)}
+.kos-card__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease-out)}
+@media (hover:hover){.kos-card:hover .kos-card__media img{transform:scale(1.035)}}
+/* country chip on the brand photos: light frosted glass */
+.kos-card__country{position:absolute;z-index:1;top:12px;left:12px;display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px 0 9px;border-radius:999px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);font-size:12px;font-weight:500;line-height:1;color:var(--ink);white-space:nowrap}
+.kos-card__body{position:relative;flex:1;display:flex;flex-direction:column;padding:18px 14px 14px}
+.kos-card__name{display:block;font-family:var(--display);font-size:clamp(19px,1.5vw,21px);font-weight:400;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+/* arrow in the name row: soft grey square, like the «О косметике» button; no shadow */
+.kos-card__name{padding-right:44px}
+.kos-card__go{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--paper);color:var(--ink);transition:background-color .4s var(--ease)}
+.kos-card__go .icon{width:14px;height:14px;transition:transform .7s var(--ease-out)}
+@media (hover:hover){.kos-card:hover .kos-card__go{background:#EAEAE7}.kos-card:hover .kos-card__go .icon{transform:rotate(45deg)}}
+.kos-card__desc{display:block;margin-top:8px;font-size:var(--fs-small);line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+/* round country flag (also used on /kosmetika/): small, a hairline edge, no shadow */
+.flag{display:inline-block;flex:none;width:14px;height:14px;border-radius:50%;overflow:hidden;outline:1px solid rgba(25,25,27,.12);outline-offset:-1px}
+.flag svg{display:block;width:100%;height:100%}
 @media (max-width:960px){
   .post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stati-sec .post-grid>li:nth-child(3){display:none}
+}
+@media (max-width:960px){
+  /* on tablets the brand cards become a swipe row as well: in three narrow columns they grew tall */
+  .kos-grid{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--gutter));padding:0 var(--gutter);scroll-padding:0 var(--gutter);scrollbar-width:none}
+  .kos-grid::-webkit-scrollbar{display:none}
+  .kos-grid>li{flex:0 0 46%;scroll-snap-align:start}
+  .kos-card__body{padding:16px 8px 10px}
+  .kos-card__go{top:12px;right:8px;width:30px;height:30px;border-radius:9px}
+  .kos-card__name{padding-right:40px}
+  .kos-card__name{font-size:19px}
+  .kos-card__desc{font-size:13px}
+}
+@media (max-width:640px){
+  .kos-grid{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--gutter));padding:0 var(--gutter);scroll-padding:0 var(--gutter);scrollbar-width:none}
+  .kos-grid::-webkit-scrollbar{display:none}
+  .kos-grid>li,.kos-grid>li.kos-clone{display:flex;flex:0 0 84%;scroll-snap-align:start}
+  .kos-card__name{font-size:20px}
+  .kos-card__desc{font-size:var(--fs-small)}
 }
 @media (max-width:640px){
   .post-grid{grid-template-columns:minmax(0,1fr);gap:12px}
@@ -863,3 +975,135 @@ img.sk-in{animation:sk-in .5s var(--ease) both}
 @keyframes sk-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){img.is-sk{animation:none;background-image:none}img.sk-in{animation:none}}
 img.is-off{opacity:0}.has-off{background-color:#ECEAE6}
+
+/* ---------- before/after works: soft light cards without outlines (photo pair, short facts, title);
+   a card opens the work window on /kosmetika/ and /raboty/; on the home page it leads to the work on /raboty/ ---------- */
+.works-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.works-grid>li{display:flex;min-width:0}
+.work{position:relative;display:flex;flex-direction:column;width:100%;padding:8px;border-radius:var(--r-md);background:var(--paper);transition:background-color .5s var(--ease)}
+@media (hover:hover){.work:hover{background:#EEEEEB}}
+.work__pair{display:grid;gap:4px;aspect-ratio:1;border-radius:12px;overflow:hidden;isolation:isolate}
+.work__pair--lr{grid-template-columns:repeat(2,minmax(0,1fr))}
+.work__pair--tb{grid-template-rows:repeat(2,minmax(0,1fr))}
+.work__ph{position:relative;display:block;min-width:0;min-height:0;overflow:hidden;background:#E9E9E6}
+.work__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease-out)}
+@media (hover:hover){.work:hover .work__ph img{transform:scale(1.035)}}
+.work__more{position:absolute;z-index:1;right:10px;bottom:10px;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:#fff;font-size:12px;font-weight:500;line-height:1;color:var(--ink);white-space:nowrap;pointer-events:none}
+.work__go{position:absolute;z-index:1;top:20px;right:20px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--ink)}
+.work__go .icon{width:14px;height:14px;transition:transform .7s var(--ease-out)}
+@media (hover:hover){.work:hover .work__go .icon{transform:rotate(45deg)}}
+.work__open{position:static;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.work__open::after{content:"";position:absolute;inset:0;z-index:2;border-radius:var(--r-md)}
+.work__open:focus-visible{outline:none}
+.work__open:focus-visible::after{outline:2px solid var(--ink);outline-offset:3px}
+.work__body{flex:1;display:flex;flex-direction:column;padding:16px 10px 12px}
+/* brand chip and the short fact next to it with a small gold icon, both in dark text so they read well */
+.work__meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:30px}
+.work__brand{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 14px 0 11px;border-radius:999px;background:#fff;font-size:12.5px;font-weight:500;line-height:1;letter-spacing:.01em;color:var(--ink)}
+.work__brand .flag{width:13px;height:13px}
+.work__fact{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;line-height:1;color:var(--ink-2);white-space:nowrap}
+.work__fact .icon{flex:none;width:15px;height:15px;color:#8F7B5C;stroke-width:1.7}
+.work__title{margin-top:12px;font-family:var(--display);font-size:clamp(19px,1.5vw,21px);font-weight:400;line-height:1.2;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.work__desc{margin-top:6px;font-size:var(--fs-small);line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+.work__link{display:inline-flex;align-items:center;gap:6px;width:fit-content;margin-top:auto;padding-top:14px;font-size:13.5px;font-weight:500;line-height:1;color:var(--ink)}
+.work__link .icon{width:14px;height:14px;transition:transform .7s var(--ease-out)}
+@media (hover:hover){.work:hover .work__link .icon{transform:rotate(45deg)}}
+.nobr{white-space:nowrap}
+.works-note{max-width:62ch;margin:clamp(48px,5.5vw,80px) auto 0}
+.works-note a{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--ink-4);text-underline-offset:3px;transition:color .3s var(--ease)}
+@media (hover:hover){.works-note a:hover{color:var(--ink)}}
+/* the works follow the last brand: a little more air than between the brands, as under the hero */
+.works-sec--kos{padding-top:32px}
+/* home page: three works stand out as dark graphite cards with a warm gold glow (like the quote card in «Давайте
+   познакомимся»): a 4:3 before/after pair with light glass «До/После» chips, the fact, the title with the arrow, one short line */
+.works-grid--home .work{--work-bg:radial-gradient(90% 55% at 100% 100%,rgba(214,190,152,.3) 0%,rgba(205,183,146,.1) 45%,rgba(205,183,146,0) 75%),linear-gradient(160deg,#252528 0%,#19191B 100%);background:var(--work-bg);color:#fff}
+@media (hover:hover){.works-grid--home .work:hover{background:var(--work-bg)}}
+.works-grid--home .work__ph{background:rgba(255,255,255,.06)}
+.works-grid--home .work__fact{color:rgba(255,255,255,.62)}
+.works-grid--home .work__fact .icon{color:#CDB792}
+.works-grid--home .work__meta{min-height:0;gap:6px 16px}
+/* the middle card is white (dark, white, dark): a hairline like the brand cards and a faint warm glow like the dark ones */
+.works-grid--home>li:nth-child(2) .work{--work-bg:radial-gradient(90% 55% at 100% 100%,rgba(205,183,146,.16) 0%,rgba(205,183,146,.05) 45%,rgba(205,183,146,0) 75%),#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .5s var(--ease)}
+@media (hover:hover){.works-grid--home>li:nth-child(2) .work:hover{box-shadow:inset 0 0 0 1px var(--ink-4)}}
+.works-grid--home>li:nth-child(2) .work__ph{background:var(--paper)}
+.works-grid--home>li:nth-child(2) .work__fact{color:var(--ink-2)}
+.works-grid--home>li:nth-child(2) .work__fact .icon{color:#8F7B5C}
+.works-grid--home>li:nth-child(2) .work__title{color:var(--ink)}
+.works-grid--home>li:nth-child(2) .work__desc{color:var(--ink-2)}
+.works-grid--home>li:nth-child(2) .work__arr{background:var(--paper);color:var(--ink)}
+@media (hover:hover){.works-grid--home>li:nth-child(2) .work:hover .work__arr{background:#CDB792;color:#19191B}}
+.works-grid--home .work__pair{aspect-ratio:4/3}
+.work__tag,.works-grid--home .work__more{position:absolute;z-index:1;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);font-size:12px;font-weight:500;line-height:1;color:var(--ink);white-space:nowrap;pointer-events:none}
+.work__tag{top:10px;left:10px}
+.works-grid--home .work__body{padding:18px 14px 14px}
+.work__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:12px}
+.works-grid--home .work__title{margin-top:0;font-size:clamp(19px,1.5vw,21px);color:#fff}
+.work__arr{flex:none;display:grid;place-items:center;width:32px;height:32px;margin-top:-4px;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;transition:background-color .4s var(--ease),color .4s var(--ease)}
+.work__arr .icon{width:14px;height:14px;transition:transform .7s var(--ease-out)}
+@media (hover:hover){.work:hover .work__arr{background:#CDB792;color:#19191B}.work:hover .work__arr .icon{transform:rotate(45deg)}}
+.works-grid--home .work__desc{margin-top:8px;color:rgba(255,255,255,.62)}
+@media (max-width:960px){
+  .works-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .work__body{padding:14px 8px 10px}
+  .work__title{font-size:19px}
+  /* on /kosmetika/ and the home page the works become a swipe row */
+  .works-grid--row{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--gutter));padding:0 var(--gutter);scroll-padding:0 var(--gutter);scrollbar-width:none}
+  .works-grid--row::-webkit-scrollbar{display:none}
+  .works-grid--row>li{flex:0 0 46%;scroll-snap-align:start}
+  .works-grid--home .work__body{padding:16px 8px 10px}
+  .works-grid--home .work__title{font-size:19px}
+  .works-grid--home .work__desc{font-size:13px}
+  .work__arr{width:30px;height:30px;margin-top:-3px;border-radius:9px}
+}
+@media (max-width:640px){
+  .works-grid{grid-template-columns:minmax(0,1fr)}
+  .works-grid--row>li{flex-basis:84%}
+  .work__title{font-size:20px}
+  .works-note{margin-top:40px}
+  .works-grid--home .work__title{font-size:20px}
+  .works-grid--home .work__desc{font-size:var(--fs-small)}
+  /* /raboty/ on phones: two cards in a row, like a gallery: the photo pair, the fact and the title; the text is in the window */
+  .works-grid:not(.works-grid--row){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .works-grid:not(.works-grid--row) .work{padding:6px;border-radius:16px}
+  .works-grid:not(.works-grid--row) .work__pair{gap:3px;border-radius:11px}
+  .works-grid:not(.works-grid--row) .work__body{padding:10px 6px 6px}
+  .works-grid:not(.works-grid--row) .work__meta{min-height:0}
+  .works-grid:not(.works-grid--row) :is(.work__brand,.work__desc,.work__link){display:none}
+  .works-grid:not(.works-grid--row) .work__fact{gap:5px;font-size:12px}
+  .works-grid:not(.works-grid--row) .work__fact .icon{width:13px;height:13px}
+  .works-grid:not(.works-grid--row) .work__title{margin-top:8px;font-size:15px;line-height:1.3}
+  .works-grid:not(.works-grid--row) .work__more{right:6px;bottom:6px;height:22px;padding:0 8px;font-size:11px}
+  .works-grid:not(.works-grid--row) .work__open::after{border-radius:16px}
+}
+/* the work window (on /raboty/, /kosmetika/ and the home page): photos sized to the shape of the pair, text beside them (phones: a sheet, photos on top) */
+.svc-modal--works .svc-modal__panel,.svc-modal__panel:has(>.svc--work:not([hidden])){width:auto;max-width:100%}
+.svc--work{grid-template-columns:auto minmax(0,380px)}
+.svc--work .svc__media{display:grid;gap:4px;height:calc(min(680px,100vh - 48px) - 20px);aspect-ratio:var(--pa);max-width:calc(100vw - 48px - 410px);background:#fff}
+@supports (height:100dvh){.svc--work .svc__media{height:calc(min(680px,100dvh - 48px) - 20px)}}
+.svc--work .svc__media--lr{grid-template-columns:repeat(2,minmax(0,1fr))}
+.svc--work .svc__media--tb{grid-template-rows:repeat(2,minmax(0,1fr))}
+.svc--work .svc__media img{position:relative;inset:auto;min-width:0;min-height:0;background:#E9E9E6}
+.svc--work .svc__media img{transition:opacity .4s var(--ease)}
+.svc--work .svc__media.is-switching img{opacity:0;transition-duration:.2s}
+@media (prefers-reduced-motion:reduce){.svc--work .svc__media img{transition:none}}
+.svc--work .svc__facts .flag{width:14px;height:14px}
+.svc__pairs{position:absolute;left:50%;bottom:12px;z-index:2;display:flex;align-items:center;height:36px;padding:0 3px;border-radius:999px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transform:translateX(-50%)}
+.svc__pbtn{display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer;transition:background-color .3s var(--ease)}
+@media (hover:hover){.svc__pbtn:hover{background:rgba(25,25,27,.06)}}
+.svc__pbtn .icon{width:15px;height:15px}
+.svc__pnum{min-width:42px;font-size:12.5px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums;text-align:center;color:var(--ink)}
+/* the products used: thin outlined pills, like the brand lines on /kosmetika/ */
+.svc__tools{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:10px 0 0;padding:0}
+.svc__tools li{display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--line);font-size:13px;line-height:1;color:var(--ink-2);white-space:nowrap}
+.svc--work .svc__note{margin-top:20px}
+
+@media (max-width:960px){
+  .svc-modal--works .svc-modal__panel,.svc-modal__panel:has(>.svc--work:not([hidden])){width:min(100%,600px)}
+  .svc--work .svc__media{align-self:center;width:min(100%,calc(46vh * var(--pa)));height:auto;max-width:none}
+  @supports (height:100dvh){.svc--work .svc__media{width:min(100%,calc(46dvh * var(--pa)))}}
+}
+@media (max-width:640px){
+  /* phones: the photos take the whole width of the sheet; a tall pair is trimmed a little at the edges */
+  .svc--work .svc__media{width:100%;max-height:58vh}
+  @supports (height:100dvh){.svc--work .svc__media{width:100%;max-height:58dvh}}
+}
