@@ -300,7 +300,7 @@
   </url>
   <url>
     <loc>https://alovely.pro/chistka-lica/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://alovely.pro/img/hero-1920.webp</image:loc>
     </image:image>
@@ -376,7 +376,7 @@
   </url>
   <url>
     <loc>https://alovely.pro/karboksiterapiya/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://alovely.pro/img/hero-1920.webp</image:loc>
     </image:image>
@@ -416,7 +416,7 @@
   </url>
   <url>
     <loc>https://alovely.pro/massazh-lica/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://alovely.pro/img/hero-1920.webp</image:loc>
     </image:image>
@@ -456,7 +456,7 @@
   </url>
   <url>
     <loc>https://alovely.pro/piling-lica/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://alovely.pro/img/hero-1920.webp</image:loc>
     </image:image>
@@ -532,7 +532,7 @@
   </url>
   <url>
     <loc>https://alovely.pro/uhodovye-procedury/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://alovely.pro/img/hero-1920.webp</image:loc>
     </image:image>
@@ -570,13 +570,13 @@
       <image:loc>https://alovely.pro/img/kosmetika/home-gecko-card-960.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://alovely.pro/img/stati/maski-dlya-lica-card-720.webp</image:loc>
+      <image:loc>https://alovely.pro/img/stati/uhod-za-licom-posle-40-card-720.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://alovely.pro/img/stati/suhaya-i-obezvozhennaya-kozha-card-720.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://alovely.pro/img/stati/niacinamid-dlya-lica-card-720.webp</image:loc>
+      <image:loc>https://alovely.pro/img/stati/maski-dlya-lica-card-720.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://alovely.pro/img/massazh-lica-1200.webp</image:loc>
@@ -608,7 +608,10 @@
   </url>
   <url>
     <loc>https://alovely.pro/stati/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/uhod-za-licom-posle-40-card-720.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://alovely.pro/img/stati/syvorotka-dlya-lica-card-720.webp</image:loc>
     </image:image>
@@ -659,8 +662,36 @@
     </image:image>
   </url>
   <url>
+    <loc>https://alovely.pro/stati/uhod-za-licom-posle-40/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/uhod-za-licom-posle-40-cover-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-s-spf-150-960.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-s-dropper-bottle-150-960.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-portrait-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/syvorotka-dlya-lica-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/suhaya-i-obezvozhennaya-kozha-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/kak-opredelit-tip-kozhi-card-720.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://alovely.pro/stati/syvorotka-dlya-lica/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://alovely.pro/img/stati/syvorotka-dlya-lica-cover-720.webp</image:loc>
     </image:image>
@@ -674,13 +705,13 @@
       <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://alovely.pro/img/stati/uhod-za-licom-posle-40-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://alovely.pro/img/stati/penka-dlya-umyvaniya-card-720.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://alovely.pro/img/stati/niacinamid-dlya-lica-card-720.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://alovely.pro/img/stati/maski-dlya-lica-card-720.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -705,13 +736,13 @@
       <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://alovely.pro/img/stati/uhod-za-licom-posle-40-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://alovely.pro/img/stati/syvorotka-dlya-lica-card-720.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://alovely.pro/img/stati/niacinamid-dlya-lica-card-720.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://alovely.pro/img/stati/maski-dlya-lica-card-720.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -733,13 +764,13 @@
       <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://alovely.pro/img/stati/uhod-za-licom-posle-40-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://alovely.pro/img/stati/syvorotka-dlya-lica-card-720.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://alovely.pro/img/stati/penka-dlya-umyvaniya-card-720.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://alovely.pro/img/stati/maski-dlya-lica-card-720.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -761,13 +792,13 @@
       <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://alovely.pro/img/stati/uhod-za-licom-posle-40-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://alovely.pro/img/stati/syvorotka-dlya-lica-card-720.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://alovely.pro/img/stati/penka-dlya-umyvaniya-card-720.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://alovely.pro/img/stati/niacinamid-dlya-lica-card-720.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -789,13 +820,13 @@
       <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://alovely.pro/img/stati/uhod-za-licom-posle-40-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://alovely.pro/img/stati/syvorotka-dlya-lica-card-720.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://alovely.pro/img/stati/penka-dlya-umyvaniya-card-720.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://alovely.pro/img/stati/niacinamid-dlya-lica-card-720.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -935,13 +966,13 @@
       <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://alovely.pro/img/stati/uhod-za-licom-posle-40-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://alovely.pro/img/stati/syvorotka-dlya-lica-card-720.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://alovely.pro/img/stati/penka-dlya-umyvaniya-card-720.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://alovely.pro/img/stati/niacinamid-dlya-lica-card-720.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -1074,7 +1105,7 @@
   </url>
   <url>
     <loc>https://alovely.pro/stati/kak-opredelit-tip-kozhi/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://alovely.pro/img/stati/kak-opredelit-tip-kozhi-cover-720.webp</image:loc>
     </image:image>
@@ -1091,13 +1122,13 @@
       <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://alovely.pro/img/stati/uhod-za-licom-posle-40-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://alovely.pro/img/stati/syvorotka-dlya-lica-card-720.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://alovely.pro/img/stati/penka-dlya-umyvaniya-card-720.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://alovely.pro/img/stati/niacinamid-dlya-lica-card-720.webp</image:loc>
     </image:image>
   </url>
 </urlset>
