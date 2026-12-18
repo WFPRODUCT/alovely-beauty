@@ -297,7 +297,7 @@ html.is-locked,html.is-drawer{scrollbar-width:none}html.is-locked::-webkit-scrol
 .svc-modal[open] .svc-modal__overlay{will-change:opacity}
 .svc__body{position:relative;display:flex;flex-direction:column;min-height:0}
 .svc__scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:26px 26px 6px 20px;scrollbar-width:thin;scrollbar-color:#D6D6D3 transparent}
-.svc__title{margin-top:12px;padding-right:44px;font-size:clamp(26px,2.5vw,34px);font-weight:500;line-height:1.15;letter-spacing:-.03em}
+.svc__title{padding-right:44px;font-size:clamp(26px,2.5vw,34px);font-weight:500;line-height:1.15;letter-spacing:-.03em}
 .svc__lead{margin-top:12px;max-width:52ch;font-size:var(--fs-small);line-height:1.5;color:var(--ink-2)}
 .svc__facts{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .svc__facts>li{display:flex}
