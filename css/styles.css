@@ -1194,6 +1194,8 @@ img.is-off{opacity:0}.has-off{background-color:#ECEAE6}
 .proc__photo{position:relative;overflow:hidden;min-height:320px;border-radius:calc(var(--r-lg) - 10px);background:var(--paper)}
 .proc__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .proc__note{margin:22px 0 0;font-size:13px;line-height:1.5;color:rgba(255,255,255,.5)}
+/* a long name (Карбокситерапия) gets smaller on narrow phones instead of running past the card edge */
+.proc__card .plan__name{font-size:min(clamp(24px,2.2vw,30px),7.2vw)}
 .js .plans .proc__photo+.plan{transition-delay:.1s}
 /* service pages: the other procedures are links to their pages, the «Подробнее» line is part of the card */
 a.card__link{color:inherit;text-decoration:none}
