@@ -156,12 +156,18 @@ h1,h2,h3,p{margin:0}
 .nav-dd.is-open .nav-dd__list>li:nth-child(2),.nav-dd.is-open .nav-dd__list>li:nth-child(5){transition-delay:.04s}
 .nav-dd.is-open .nav-dd__list>li:nth-child(3),.nav-dd.is-open .nav-dd__list>li:nth-child(6){transition-delay:.08s}
 .nav-dd__media{position:relative;overflow:hidden;border-radius:14px;background:#2A2A2D}
+/* under the list: the online consultation and the booking, the same for every page */
+.nav-dd__media{grid-column:2;grid-row:1/3}
+.nav-dd__foot{grid-column:1;grid-row:2;display:flex;flex-wrap:wrap;gap:8px;margin:2px 16px 0;padding:14px 0 8px;border-top:1px solid rgba(255,255,255,.08)}
+.nav-dd__foot .btn{min-height:44px}
+.nav-dd__foot .btn--ghost{border-color:rgba(255,255,255,.18);color:#fff}
+@media (hover:hover){.nav-dd__foot .btn--ghost:hover{border-color:rgba(255,255,255,.5)}}
 /* the new photo fades in on top; the old one stays under it until the fade is over */
 .nav-dd__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 0s linear .6s,transform 1.4s var(--ease-out)}
 .nav-dd__media img.is-on{z-index:1}
 .nav-dd__media img.is-on.is-ld{opacity:1;transform:none;transition:opacity .6s var(--ease),transform 1.4s var(--ease-out)}
 /* in the header panel: icon beside the name, the short line under both (three in a row, two rows) */
-.nav-dd .nsvc{grid-template-columns:18px minmax(0,1fr);column-gap:10px;row-gap:8px;align-content:center;padding:26px 16px 28px}
+.nav-dd .nsvc{grid-template-columns:18px minmax(0,1fr);column-gap:10px;row-gap:6px;align-content:center;padding:15px 16px 17px}
 .nav-dd .nsvc__txt{display:contents}
 .nav-dd .nsvc__ic,.nav-dd .nsvc:hover .nsvc__ic{width:18px;height:18px;border-radius:0;background:none}
 .nav-dd .nsvc__ic .icon{width:18px;height:18px;stroke-width:1.5}
@@ -391,6 +397,7 @@ html.is-locked,html.is-drawer{scrollbar-width:none}html.is-locked::-webkit-scrol
 .svc__steps li:last-child{border-bottom:0}
 .svc__steps li::before{content:counter(st,decimal-leading-zero);font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--accent)}
 .svc__note{margin-top:8px;font-size:12.5px;line-height:1.45;color:var(--ink-3)}
+.svc__note a{color:var(--ink-2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .svc__foot{position:relative;padding:12px calc(26px + var(--sbw,0px)) 16px 20px}
 .svc__foot::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:28px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none;opacity:0;transition:opacity .3s var(--ease)}
 .svc.has-more .svc__foot::before{opacity:1}
@@ -906,7 +913,7 @@ html.is-locked,html.is-drawer{scrollbar-width:none}html.is-locked::-webkit-scrol
   .ab__photo img{transition:none}
   .hero__facts ul,.hero__cta .btn--dark::after{animation:none}
   html{scroll-behavior:auto}
-  .ticker__track,.glow,.contact::before,.contact::after,.footer__mark span{animation:none}
+  .ticker__track,.glow,.contact::before,.contact::after,.plan.dark::before,.plan.dark::after,.footer__mark span{animation:none}
   *,*::before,*::after{transition-duration:.001ms!important;transition-delay:0s!important}
   .js .reveal,.js .line>span,.js .hero__fade,.js .footer__mark span,.js .reveal .eyebrow,.js .section-head__aside,.js .section-head__title>p,.js .faq__head>p,.js .faq__head>.btn,.js .about__portrait,.js .about__body,.js .features,.js .contact__lead,.js .contact__main>.btn{opacity:1!important;transform:none!important}
   .js .reveal .h2,.js .reveal .h2 em,.js .h2 .cap{clip-path:none!important;transform:none!important;opacity:1!important;filter:none!important}
@@ -1128,4 +1135,62 @@ img.is-off{opacity:0}.has-off{background-color:#ECEAE6}
   /* phones: the photos take the whole width of the sheet; a tall pair is trimmed a little at the edges */
   .svc--work .svc__media{width:100%;max-height:58vh}
   @supports (height:100dvh){.svc--work .svc__media{width:100%;max-height:58dvh}}
+}
+
+/* ---------- Online consultation page (/online-konsultaciya/): home blocks with small changes ---------- */
+/* breadcrumbs above the heading of the home hero */
+.hero__crumbs{margin-bottom:22px}
+/* request cards: the service card without the button, there is nothing to open */
+@media (hover:hover){
+  .cards--static .card__link:hover{transform:none;box-shadow:inset 0 0 0 1px var(--c-ring),0 26px 50px -34px var(--c-sh)}
+  .cards--static .card__link:hover .card__media img{transform:none}
+}
+.cards--static .card__link:active{transform:none}
+.cards--static .card__body{padding-bottom:16px}
+/* «Как проходит»: three plain centred steps, no cards, circles or lines */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px);max-width:1080px;margin:0 auto;padding:0;list-style:none}
+.flow__step{display:flex;flex-direction:column;align-items:center;text-align:center}
+.flow__node{display:block;margin-bottom:18px;line-height:0;color:#8F7B5C}
+.flow__node .icon{width:30px;height:30px;stroke-width:1.3}
+.flow__step h3{margin:0 0 10px;font-size:clamp(19px,1.6vw,22px);font-weight:500;letter-spacing:-.015em}
+.flow__step p{max-width:30ch;margin:0;color:var(--ink-2)}
+.js .flow .flow__step:nth-child(2){transition-delay:.1s}
+.js .flow .flow__step:nth-child(3){transition-delay:.2s}
+/* two plans: white and graphite, in the same gray container */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px;max-width:1040px;margin:0 auto;padding:10px;border-radius:var(--r-lg);background:#EDEDEB}
+.plan{display:flex;flex-direction:column;padding:clamp(24px,3vw,40px);border-radius:calc(var(--r-lg) - 10px);background:#fff}
+.plan.dark{background:radial-gradient(70% 55% at 100% 0%,rgba(255,255,255,.09) 0%,rgba(255,255,255,0) 70%),linear-gradient(160deg,#252528 0%,#1A1A1C 100%)}
+/* the plan with support: a warm glow like in the contact block, a thin golden edge and a golden line under the price */
+.plan.dark{position:relative;overflow:hidden;isolation:isolate;box-shadow:inset 0 0 0 1px rgba(205,183,146,.24)}
+.plan.dark::before,.plan.dark::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.plan.dark::before{width:560px;height:560px;right:-230px;top:-250px;background:radial-gradient(circle,rgba(205,183,146,.42) 0%,rgba(205,183,146,.14) 36%,rgba(205,183,146,0) 66%);animation:drift 22s var(--ease-io) infinite alternate}
+.plan.dark::after{width:460px;height:460px;left:-200px;bottom:-260px;background:radial-gradient(circle,rgba(255,255,255,.11) 0%,rgba(255,255,255,.03) 40%,rgba(255,255,255,0) 66%);animation:drift 30s var(--ease-io) infinite alternate-reverse}
+.plan.dark .plan__label{color:#CDB792}
+/* the logo mark as a large golden watermark, as in the page banners; cut by the card edge */
+.plan__mark{position:absolute;z-index:-1;right:-36%;top:22%;width:110%;aspect-ratio:39/39.5;pointer-events:none;
+  -webkit-mask:url(/img/mark.svg) center/contain no-repeat;mask:url(/img/mark.svg) center/contain no-repeat;
+  background:linear-gradient(205deg,rgba(205,183,146,.13) 0%,rgba(205,183,146,.065) 40%,rgba(205,183,146,.022) 70%,rgba(205,183,146,.005) 92%)}
+.plan.dark .plan__cost b{color:transparent;background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 40%,#E6D6BA 100%);-webkit-background-clip:text;background-clip:text}
+.plan.dark .plan__cost{border-bottom-color:transparent;background:linear-gradient(90deg,rgba(205,183,146,.55),rgba(205,183,146,.12) 70%,rgba(205,183,146,0)) 0 100%/100% 1px no-repeat}
+.plan__label{margin:0;font-size:var(--fs-label);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.plan__name{margin:10px 0 0;font-size:clamp(24px,2.2vw,30px);font-weight:500;line-height:1.15;letter-spacing:-.02em}
+/* the Belarusian price is the main one; the Russian one is a small line under it */
+.plan__cost{margin:22px 0 0;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.plan__cost b{display:block;font-size:clamp(36px,3.6vw,46px);font-weight:500;line-height:1;letter-spacing:-.035em;white-space:nowrap}
+.plan__cost span{display:block;margin-top:10px;font-size:13px;color:var(--ink-3)}
+.plan__list{display:grid;gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.plan__list li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;font-size:var(--fs-small);line-height:1.5;color:var(--ink-2)}
+.plan__list .icon{width:16px;height:16px;margin-top:2px;color:var(--accent);stroke-width:1.8}
+.plan.dark .plan__list .icon{color:#CDB792}
+.plan__foot{margin-top:auto;padding-top:28px}
+.plan__foot .btn{width:100%}
+.js .plans .plan:nth-child(2){transition-delay:.1s}
+@media (max-width:760px){
+  /* on phones the steps go one under another, still centred */
+  .flow{grid-template-columns:minmax(0,1fr);gap:40px;max-width:420px}
+  .flow__node{margin-bottom:14px}
+  .plans{grid-template-columns:minmax(0,1fr);max-width:560px}
+}
+@media (max-width:640px){
+  .hero__crumbs{margin-bottom:14px}
 }
