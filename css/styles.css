@@ -253,7 +253,7 @@ h1,h2,h3,p{margin:0}
 .hero__content{max-width:560px}
 .hero .eyebrow{margin-bottom:26px}
 .hero .h1{margin-bottom:26px}
-.hero .h1 .line:nth-child(n+2){font-weight:400;letter-spacing:-.015em}
+.hero .h1 .line:nth-child(n+2),.hero .h1 .h1__thin{font-weight:400;letter-spacing:-.015em}
 .hero .lead{text-wrap:pretty}
 .hero .lead{margin-bottom:36px}
 .hero__cta{display:flex;flex-wrap:wrap;gap:10px}
