@@ -1147,9 +1147,11 @@ img.is-off{opacity:0}.has-off{background-color:#ECEAE6}
 }
 .cards--static .card__link:active{transform:none}
 .cards--static .card__body{padding-bottom:16px}
-/* «Как проходит»: three plain centred steps, no cards, circles or lines */
-.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px);max-width:1080px;margin:0 auto;padding:0;list-style:none}
-.flow__step{display:flex;flex-direction:column;align-items:center;text-align:center}
+/* «Как проходит»: three plain centred steps, no cards or circles; thin fading dividers between them */
+.flow{--g:clamp(28px,4vw,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);max-width:1080px;margin:0 auto;padding:0;list-style:none}
+.flow__step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.flow__step+.flow__step::before{content:"";position:absolute;top:4px;bottom:4px;left:calc(var(--g) / -2);width:1px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(185,166,135,0),rgba(185,166,135,.45) 30%,rgba(185,166,135,.45) 70%,rgba(185,166,135,0))}
 .flow__node{display:block;margin-bottom:18px;line-height:0;color:#8F7B5C}
 .flow__node .icon{width:30px;height:30px;stroke-width:1.3}
 .flow__step h3{margin:0 0 10px;font-size:clamp(19px,1.6vw,22px);font-weight:500;letter-spacing:-.015em}
@@ -1187,7 +1189,9 @@ img.is-off{opacity:0}.has-off{background-color:#ECEAE6}
 .js .plans .plan:nth-child(2){transition-delay:.1s}
 @media (max-width:760px){
   /* on phones the steps go one under another, still centred */
-  .flow{grid-template-columns:minmax(0,1fr);gap:40px;max-width:420px}
+  .flow{--g:64px;grid-template-columns:minmax(0,1fr);max-width:420px}
+  .flow__step+.flow__step::before{top:calc(var(--g) / -2);bottom:auto;left:50%;width:72px;height:1px;transform:translateX(-50%);
+    background:linear-gradient(90deg,rgba(185,166,135,0),rgba(185,166,135,.6) 50%,rgba(185,166,135,0))}
   .flow__node{margin-bottom:14px}
   .plans{grid-template-columns:minmax(0,1fr);max-width:560px}
 }
