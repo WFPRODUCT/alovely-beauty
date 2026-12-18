@@ -100,8 +100,32 @@
   if (dd) {
     var ddBtn = dd.querySelector('.nav-dd__btn');
     var ddT = null, ddHold = false, ddWas = false, ddPt = 'mouse';
+    /* one photo on the right follows the procedure under the pointer or the keyboard focus.
+       The photos load only once the menu is about to be used (the pointer enters the header) */
+    var pics = [].slice.call(dd.querySelectorAll('.nav-dd__media img'));
+    var picLinks = [].slice.call(dd.querySelectorAll('.nav-dd__list .nsvc'));
+    var picsAsked = false;
+    var loadPics = function () {
+      if (picsAsked) return;
+      picsAsked = true;
+      pics.forEach(function (im) {
+        im.addEventListener('load', function () { if (im.src.indexOf('data:') !== 0) im.classList.add('is-ld'); });
+        im.src = im.getAttribute('data-src');
+      });
+    };
+    var showPic = function (id) {
+      pics.forEach(function (im) { im.classList.toggle('is-on', im.getAttribute('data-for') === id); });
+      picLinks.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('data-svc-open') === id); });
+    };
+    picLinks.forEach(function (a) {
+      var id = a.getAttribute('data-svc-open');
+      a.addEventListener('pointerenter', function () { showPic(id); });
+      a.addEventListener('focus', function () { showPic(id); });
+    });
+    header.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') loadPics(); });
     var setDd = function (on) {
       clearTimeout(ddT);
+      if (on) loadPics();
       if (navOpen === on) return;
       navOpen = on;
       dd.classList.toggle('is-open', on);
