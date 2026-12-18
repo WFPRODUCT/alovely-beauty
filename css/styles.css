@@ -1172,7 +1172,7 @@ img.is-off{opacity:0}.has-off{background-color:#ECEAE6}
 .plan__mark{position:absolute;z-index:-1;right:-36%;top:22%;width:110%;aspect-ratio:39/39.5;pointer-events:none;
   -webkit-mask:url(/img/mark.svg) center/contain no-repeat;mask:url(/img/mark.svg) center/contain no-repeat;
   background:linear-gradient(205deg,rgba(205,183,146,.13) 0%,rgba(205,183,146,.065) 40%,rgba(205,183,146,.022) 70%,rgba(205,183,146,.005) 92%)}
-.plan.dark .plan__cost b{color:transparent;background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 40%,#E6D6BA 100%);-webkit-background-clip:text;background-clip:text}
+.plan.dark .plan__cost b{color:#fff}
 .plan.dark .plan__cost{border-bottom-color:transparent;background:linear-gradient(90deg,rgba(205,183,146,.55),rgba(205,183,146,.12) 70%,rgba(205,183,146,0)) 0 100%/100% 1px no-repeat}
 .plan__label{margin:0;font-size:var(--fs-label);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
 .plan__name{margin:10px 0 0;font-size:clamp(24px,2.2vw,30px);font-weight:500;line-height:1.15;letter-spacing:-.02em}
