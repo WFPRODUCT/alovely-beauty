@@ -755,6 +755,9 @@ html.is-locked,html.is-drawer{scrollbar-width:none}html.is-locked::-webkit-scrol
   .header__actions .icon-btn--ig{display:none}
   /* phone banner: heading, short text, one button, the photo fills the rest of the screen */
   .hero__frame{min-height:clamp(520px,calc(100vh - 120px),660px);min-height:clamp(520px,calc(100svh - 120px),660px)}
+  /* service and online pages have breadcrumbs and a longer line above the photo: the banner grows by that much,
+     so the photo keeps the same room as on the home page and the head is not cut */
+  .hero--svc .hero__frame,.hero--online .hero__frame{min-height:clamp(566px,calc(100vh - 74px),706px);min-height:clamp(566px,calc(100svh - 74px),706px)}
   .hero__in{padding-top:calc(var(--header-h) + 30px)}
   .hero__content{margin:0;text-align:left}
   .hero .h1{font-size:clamp(28px,9vw,38px);margin-bottom:14px}
