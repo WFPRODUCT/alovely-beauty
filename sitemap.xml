@@ -1,83 +1,722 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://alovely.pro/</loc>
     <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/hero-1920.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/chistka-lica-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/karboksiterapiya-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/massazh-lica-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/uhodovye-procedury-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/pilingi-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/domashniy-uhod-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/cta-face-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/kosmetolog-1000.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/kosmetika/home-arkana-card-960.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/kosmetika/home-onmacabim-card-960.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/kosmetika/home-gecko-card-960.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/pokrasneniya-do-card-380.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/pokrasneniya-posle-card-380.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/tri-pilinga-do-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/tri-pilinga-posle-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/rovnyj-ton-do-card-670.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/rovnyj-ton-posle-card-670.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/pokrasneniya-1-do-509.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/pokrasneniya-1-posle-509.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/tri-pilinga-1-do-837.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/tri-pilinga-1-posle-837.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/rovnyj-ton-1-do-670.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/rovnyj-ton-1-posle-670.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://alovely.pro/kosmetika/</loc>
     <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/kosmetika/arkana-sq-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/kosmetika/onmacabim-sq-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/kosmetika/gecko-sq-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/pokrasneniya-do-card-380.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/pokrasneniya-posle-card-380.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/tri-pilinga-do-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/tri-pilinga-posle-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/rovnyj-ton-do-card-670.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/rovnyj-ton-posle-card-670.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/pokrasneniya-1-do-509.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/pokrasneniya-1-posle-509.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/tri-pilinga-1-do-837.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/tri-pilinga-1-posle-837.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/rovnyj-ton-1-do-670.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/rovnyj-ton-1-posle-670.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://alovely.pro/raboty/</loc>
     <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/pokrasneniya-do-card-380.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/pokrasneniya-posle-card-380.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/tri-pilinga-do-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/tri-pilinga-posle-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/rovnyj-ton-do-card-670.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/rovnyj-ton-posle-card-670.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/dve-linii-do-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/dve-linii-posle-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/zrelaya-kozha-do-card-380.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/zrelaya-kozha-posle-card-380.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/piling-i-uhod-do-card-380.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/piling-i-uhod-posle-card-380.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/pigmentaciya-do-card-380.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/pigmentaciya-posle-card-380.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/chistka-do-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/chistka-posle-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/pokrasneniya-1-do-509.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/pokrasneniya-1-posle-509.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/tri-pilinga-1-do-837.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/tri-pilinga-1-posle-837.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/rovnyj-ton-1-do-670.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/rovnyj-ton-1-posle-670.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/dve-linii-1-do-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/dve-linii-1-posle-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/zrelaya-kozha-1-do-634.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/zrelaya-kozha-1-posle-634.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/piling-i-uhod-1-do-623.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/piling-i-uhod-1-posle-623.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/pigmentaciya-1-do-615.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/pigmentaciya-1-posle-615.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/chistka-1-do-1044.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/raboty/chistka-1-posle-1044.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://alovely.pro/stati/</loc>
     <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/syvorotka-dlya-lica-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/penka-dlya-umyvaniya-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/niacinamid-dlya-lica-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/maski-dlya-lica-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/gidrofilnoe-maslo-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/aptechnaya-kosmetika-dlya-lica-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/zakrytye-komedony-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/oteki-na-lice-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/uhod-posle-pilinga-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/suhaya-i-obezvozhennaya-kozha-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/karboksiterapiya-dlya-lica-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/chernye-tochki-na-nosu-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/vidy-chistki-lica-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/enzimnyj-ili-kislotnyj-piling-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/posle-chistki-lica-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/kak-opredelit-tip-kozhi-card-720.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://alovely.pro/stati/syvorotka-dlya-lica/</loc>
     <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/syvorotka-dlya-lica-cover-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-b-serum-drop-150-736.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-portrait-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/penka-dlya-umyvaniya-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/niacinamid-dlya-lica-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/maski-dlya-lica-card-720.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://alovely.pro/stati/penka-dlya-umyvaniya/</loc>
     <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/penka-dlya-umyvaniya-cover-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-b-foam-hands-150-960.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-b-wash-basin-150-736.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-b-brush-foam-150-682.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-portrait-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/syvorotka-dlya-lica-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/niacinamid-dlya-lica-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/maski-dlya-lica-card-720.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://alovely.pro/stati/niacinamid-dlya-lica/</loc>
     <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/niacinamid-dlya-lica-cover-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-b-skin-pores-150-736.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-b-cream-cheek-150-960.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-portrait-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/syvorotka-dlya-lica-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/penka-dlya-umyvaniya-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/maski-dlya-lica-card-720.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://alovely.pro/stati/maski-dlya-lica/</loc>
     <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/maski-dlya-lica-cover-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-b-clay-mask-150-960.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-b-alginate-150-736.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-portrait-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/syvorotka-dlya-lica-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/penka-dlya-umyvaniya-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/niacinamid-dlya-lica-card-720.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://alovely.pro/stati/gidrofilnoe-maslo/</loc>
     <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/gidrofilnoe-maslo-cover-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-b-face-foam-hands-150-960.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-b-foam-face-150-736.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-portrait-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/syvorotka-dlya-lica-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/penka-dlya-umyvaniya-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/niacinamid-dlya-lica-card-720.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://alovely.pro/stati/aptechnaya-kosmetika-dlya-lica/</loc>
     <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/aptechnaya-kosmetika-dlya-lica-cover-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/p-sensibio-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/p-cerave-cleanser-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/p-sebium-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/p-cerave-cream-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/p-toleriane-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/p-cicaplast-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/p-anthelios-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-portrait-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/kak-opredelit-tip-kozhi-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/suhaya-i-obezvozhennaya-kozha-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/uhod-posle-pilinga-card-720.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://alovely.pro/stati/zakrytye-komedony/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/zakrytye-komedony-cover-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-s-foam-wash-150-960.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-portrait-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/chernye-tochki-na-nosu-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/vidy-chistki-lica-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/posle-chistki-lica-card-720.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://alovely.pro/stati/oteki-na-lice/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/oteki-na-lice-cover-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-s-massage-150-960.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-portrait-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/uhod-posle-pilinga-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/suhaya-i-obezvozhennaya-kozha-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/karboksiterapiya-dlya-lica-card-720.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://alovely.pro/stati/uhod-posle-pilinga/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/uhod-posle-pilinga-cover-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-s-cream-smear-150-960.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-portrait-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/enzimnyj-ili-kislotnyj-piling-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/suhaya-i-obezvozhennaya-kozha-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/karboksiterapiya-dlya-lica-card-720.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://alovely.pro/stati/suhaya-i-obezvozhennaya-kozha/</loc>
     <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/suhaya-i-obezvozhennaya-kozha-cover-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-serum-150-780.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-s-cream-swirl-150-960.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-portrait-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/syvorotka-dlya-lica-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/penka-dlya-umyvaniya-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/niacinamid-dlya-lica-card-720.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://alovely.pro/stati/karboksiterapiya-dlya-lica/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/karboksiterapiya-dlya-lica-cover-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-s-mask-white-150-960.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-portrait-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/chernye-tochki-na-nosu-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/vidy-chistki-lica-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/enzimnyj-ili-kislotnyj-piling-card-720.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://alovely.pro/stati/chernye-tochki-na-nosu/</loc>
     <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/chernye-tochki-na-nosu-cover-589.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-s-clay-150-960.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-portrait-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/zakrytye-komedony-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/vidy-chistki-lica-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/posle-chistki-lica-card-720.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://alovely.pro/stati/vidy-chistki-lica/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/vidy-chistki-lica-cover-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-alla-150-045-062-960.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-portrait-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/zakrytye-komedony-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/chernye-tochki-na-nosu-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/posle-chistki-lica-card-720.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://alovely.pro/stati/enzimnyj-ili-kislotnyj-piling/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/enzimnyj-ili-kislotnyj-piling-cover-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-pilingi-150-055-04-960.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-portrait-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/uhod-posle-pilinga-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/posle-chistki-lica-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/kak-opredelit-tip-kozhi-card-720.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://alovely.pro/stati/posle-chistki-lica/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/posle-chistki-lica-cover-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-s-mask-calm-150-960.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-s-jar-hands-150-960.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-portrait-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/zakrytye-komedony-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/chernye-tochki-na-nosu-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/vidy-chistki-lica-card-720.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://alovely.pro/stati/kak-opredelit-tip-kozhi/</loc>
     <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/kak-opredelit-tip-kozhi-cover-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-s-mirror-150-960.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/f-domuhod-150-05-05-960.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-portrait-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/alla-avatar-192.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/syvorotka-dlya-lica-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/penka-dlya-umyvaniya-card-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alovely.pro/img/stati/niacinamid-dlya-lica-card-720.webp</image:loc>
+    </image:image>
   </url>
 </urlset>
