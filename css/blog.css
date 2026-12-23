@@ -1,7 +1,7 @@
 /* ---------- Blog: list of articles and article pages (loaded after styles.css) ---------- */
 
 /* page hero: dark graphite frame under the glass header, same light spots as the contacts block */
-.phero{position:relative;isolation:isolate;overflow:hidden;margin:var(--frame) var(--frame) 0;border-radius:var(--r-lg);padding:calc(var(--header-h) + 12px + clamp(40px,5vw,72px)) 0 clamp(40px,5vw,72px)}
+.phero{position:relative;isolation:isolate;overflow:hidden;overflow:clip;margin:var(--frame) var(--frame) 0;border-radius:var(--r-lg);padding:calc(var(--header-h) + 12px + clamp(40px,5vw,72px)) 0 clamp(40px,5vw,72px)}
 .phero::before,.phero::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
 .phero::before{width:900px;height:900px;right:-260px;top:-440px;background:radial-gradient(circle,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 40%,rgba(255,255,255,0) 66%)}
 .phero::after{width:820px;height:820px;left:-300px;bottom:-500px;background:radial-gradient(circle,rgba(205,183,146,.22) 0%,rgba(205,183,146,.06) 42%,rgba(205,183,146,0) 66%)}
@@ -38,7 +38,7 @@
 .post__side{position:relative;min-width:0}
 .side-sticky{position:sticky;top:92px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 112px);overflow:auto;scrollbar-width:none}
 .side-sticky::-webkit-scrollbar{display:none}
-.side-card{position:relative;isolation:isolate;overflow:hidden;padding:22px;border-radius:var(--r-md);background:radial-gradient(90% 70% at 100% 0%,rgba(205,183,146,.16) 0%,rgba(205,183,146,0) 70%),linear-gradient(160deg,#252528 0%,#19191B 100%);color:#fff}
+.side-card{position:relative;isolation:isolate;overflow:hidden;overflow:clip;padding:22px;border-radius:var(--r-md);background:radial-gradient(90% 70% at 100% 0%,rgba(205,183,146,.16) 0%,rgba(205,183,146,0) 70%),linear-gradient(160deg,#252528 0%,#19191B 100%);color:#fff}
 .side-card .btn{width:100%}
 .side-card__who{display:flex;align-items:center;gap:12px}
 .side-card__who img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
@@ -148,7 +148,7 @@
 .post-cta__t{font-size:18px;font-weight:500;line-height:1.3;letter-spacing:-.01em}
 .post-cta__d{margin-top:6px;font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.62)}
 .post-cta .btn{flex:none}
-.post-cta{position:relative;isolation:isolate;overflow:hidden}
+.post-cta{position:relative;isolation:isolate;overflow:hidden;overflow:clip}
 .post-cta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(25,25,27,.94) 0%,rgba(25,25,27,.78) 55%,rgba(25,25,27,.5) 100%)}
 .post-cta::after{content:"";position:absolute;z-index:-1;right:-140px;top:-180px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(205,183,146,.26) 0%,rgba(205,183,146,0) 66%);pointer-events:none}
 .dark-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:.55;filter:saturate(.7)}
@@ -160,7 +160,7 @@
 .post-faq .qa__q{min-height:80px;font-size:clamp(16px,1.3vw,17.5px)}
 
 /* closing call to action with Alla */
-.post-end{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:center;margin-top:56px;padding:14px 32px 14px 14px;border-radius:var(--r-lg);background:linear-gradient(160deg,#252528 0%,#19191B 100%);color:#fff}
+.post-end{position:relative;isolation:isolate;overflow:hidden;overflow:clip;display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:center;margin-top:56px;padding:14px 32px 14px 14px;border-radius:var(--r-lg);background:linear-gradient(160deg,#252528 0%,#19191B 100%);color:#fff}
 .post-end::after{content:"";position:absolute;z-index:-1;right:-200px;top:-260px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(205,183,146,.2) 0%,rgba(205,183,146,0) 66%);pointer-events:none}
 .post-end__img{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#2A2A2D}
 .post-end__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
@@ -341,7 +341,7 @@
   .post-end__img img{object-position:62% 24%}
   .post-end__body{padding:20px 14px 14px}
   .post-end__btns .btn{width:100%}
-  .related__head{gap:10px}
+  .related__head{gap:20px}
   .page-post .footer{padding-bottom:96px}
 }
 /* tables become cards up to 800px: with four columns they no longer fit the text column there */
@@ -435,6 +435,7 @@
 }
 @media (max-width:340px){
   .prose .post-prod{grid-template-columns:72px minmax(0,1fr);column-gap:14px}
+  .post-prod__link{font-size:13px;white-space:nowrap}
 }
 
 /* ---------- cosmetics page (/kosmetika/) ---------- */
