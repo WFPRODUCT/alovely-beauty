@@ -498,3 +498,5 @@
 @media (max-width:640px){
   .phero__mark{right:-210px;width:520px;transform:translateY(-40%)}
 }
+/* 280px: the author line with the full name stays inside the card */
+@media (max-width:300px){.phero__meta li{font-size:11.5px;letter-spacing:-.01em}}
