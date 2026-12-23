@@ -1045,6 +1045,7 @@ img.is-off{opacity:0}.has-off{background-color:#ECEAE6}
 @media (hover:hover){.work:hover .work__link .icon{transform:rotate(45deg)}}
 .nobr{white-space:nowrap}
 .works-note{max-width:62ch;margin:clamp(48px,5.5vw,80px) auto 0}
+.works-note + .works-note{margin-top:12px}
 .works-note a{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--ink-4);text-underline-offset:3px;transition:color .3s var(--ease)}
 @media (hover:hover){.works-note a:hover{color:var(--ink)}}
 /* the works follow the last brand: a little more air than between the brands, as under the hero */
@@ -1095,6 +1096,7 @@ img.is-off{opacity:0}.has-off{background-color:#ECEAE6}
   .works-grid--row>li{flex-basis:84%}
   .work__title{font-size:20px}
   .works-note{margin-top:40px}
+  .works-note + .works-note{margin-top:12px}
   .works-grid--home .work__title{font-size:20px}
   .works-grid--home .work__desc{font-size:var(--fs-small)}
   /* /raboty/ on phones: two cards in a row, like a gallery: the photo pair, the fact and the title; the text is in the window */

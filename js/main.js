@@ -370,7 +370,15 @@
       el.addEventListener('click', requestClose);
     });
     document.querySelectorAll('[data-svc]').forEach(function (btn) {
-      btn.addEventListener('click', function () { openSvc(btn.getAttribute('data-svc')); });
+      btn.addEventListener('click', function (e) {
+        /* the home cards are real links to the service pages: a plain click opens the window, a new-tab click opens the page */
+        if (btn.tagName === 'A') {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          if (!modal.querySelector('[data-svc-panel="' + btn.getAttribute('data-svc') + '"]')) return;
+          e.preventDefault();
+        }
+        openSvc(btn.getAttribute('data-svc'));
+      });
     });
     document.addEventListener('click', function (e) {
       var t = e.target.closest && e.target.closest('[data-svc-open]');

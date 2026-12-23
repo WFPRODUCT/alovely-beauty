@@ -3,6 +3,9 @@ Allow: /
 
 User-agent: Yandex
 User-agent: YandexBot
+Allow: /
+Disallow: /llms.txt
+
 User-agent: YandexAdditional
 User-agent: YandexAdditionalBot
 User-agent: Googlebot
